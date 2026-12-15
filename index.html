@@ -1,0 +1,2304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instrumen Penelitian Disertasi & Panel Admin Peneliti</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            primary: {
+              50: '#fff5f8',
+              100: '#ffe4ee',
+              200: '#fccfe0',
+              500: '#e66f9d',
+              600: '#c94779',
+              700: '#b03a69',
+              800: '#8f3157',
+              900: '#702a47',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Transisi halus dan perilaku scroll */
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; }
+
+    /* Animasi muncul halus */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade { animation: fadeSlideUp 0.25s ease-out; }
+
+    /* Gaya cetak (Print / Simpan ke PDF) */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #000000 !important; }
+      .print-break-inside-avoid { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="bg-primary-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Judul Singkat -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-primary-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <p class="text-xs font-semibold uppercase tracking-wider text-primary-600 truncate" id="nav-subtitle">Kuesioner Penelitian Disertasi</p>
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate" id="nav-title">Integrated School Excellence Strategic</h1>
+        </div>
+      </div>
+
+      <!-- Tombol Ganti Mode: Responden vs Panel Admin -->
+      <div class="flex items-center gap-2 bg-slate-100 p-1 rounded-xl">
+        <button id="btn-mode-respondent" onclick="switchAppMode('respondent')"
+          class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 bg-white text-primary-700 shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+          </svg>
+          <span>Isi Kuesioner</span>
+        </button>
+        <button id="btn-mode-admin" onclick="requestAdminMode()"
+          class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          <span>Panel Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- Kontainer Mode Responden -->
+    <section id="view-respondent" class="animate-fade"></section>
+
+    <!-- Kontainer Mode Admin -->
+    <section id="view-admin" class="hidden animate-fade"></section>
+
+    <!-- Kontainer Mode Cetak Penuh (hanya muncul saat Print) -->
+    <section id="view-print" class="hidden"></section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-primary-100 bg-white py-4 mt-8 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p id="footer-credit">Instrumen Penelitian Disertasi &bull; Program Studi S3 Manajemen</p>
+      <p>Gunakan <strong>Panel Admin</strong> untuk mengubah butir instrumen, melihat hasil, atau ekspor CSV/JSON.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL: LOGIN PIN ADMIN ==================== -->
+  <div id="modal-pin" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 border border-slate-200 animate-fade">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Akses Panel Admin Peneliti</h3>
+            <p class="text-xs text-slate-500">Masukkan PIN untuk mengedit instrumen</p>
+          </div>
+        </div>
+        <button onclick="closePinModal()" class="p-2 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="bg-primary-50 border border-primary-100 rounded-xl p-3 mb-4 text-xs text-primary-800">
+        <strong>Info Peneliti:</strong> PIN default adalah <code class="px-1.5 py-0.5 bg-white rounded font-bold">1234</code>. Anda dapat mengganti PIN ini kapan saja melalui tab Pengaturan di Panel Admin.
+      </div>
+
+      <form onsubmit="verifyAdminPin(event)" class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1.5">PIN Admin</label>
+          <input type="password" id="input-admin-pin" placeholder="Masukkan PIN (default: 1234)" autocomplete="off"
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none text-center tracking-widest text-lg font-bold">
+          <p id="pin-error" class="text-xs text-rose-600 mt-1.5 hidden">PIN tidak sesuai. Silakan coba lagi.</p>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closePinModal()" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">Batal</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-primary-600 hover:bg-primary-700 text-white shadow-sm">Masuk Panel Admin</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: KONFIRMASI / DETAIL UMUM ==================== -->
+  <div id="modal-generic" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-xl max-w-2xl w-full max-h-[85vh] flex flex-col border border-slate-200 animate-fade">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200">
+        <h3 id="modal-generic-title" class="text-lg font-bold text-slate-900">Judul Modal</h3>
+        <button onclick="closeGenericModal()" class="p-2 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="modal-generic-body" class="p-6 overflow-y-auto text-sm text-slate-700"></div>
+      <div id="modal-generic-footer" class="px-6 py-4 border-t border-slate-200 flex items-center justify-end gap-2 bg-slate-50 rounded-b-2xl"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none no-print"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /**
+     * ============================================================================
+     * DATA AWAL INSTRUMEN PENELITIAN (SESUAI FILE DOKUMEN KIKI ARYANI)
+     * Seluruh data tersimpan dalam struktur terorganisasi sehingga Panel Admin
+     * dapat menambah, mengubah, mengurutkan, dan menghapus setiap komponen.
+     * ============================================================================
+     */
+    // >>> TEMPEL URL WEB APP GOOGLE APPS SCRIPT DI ANTARA TANDA KUTIP <<<
+    const URL_SPREADSHEET = 'https://script.google.com/macros/s/AKfycbyEF86TdoZfsYI8zo5zbqExMGvnCxE1ERZ3ljF1wNT8xKsXsgLfqqGavZztyVXPmVZ9MQ/exec';
+
+    const INITIAL_INSTRUMENT = {
+      adminPin: '1234',
+      meta: {
+        headerLabel: 'LAMPIRAN 1 KUESIONER PENELITIAN DISERTASI',
+        title: 'Integrated School Excellence Strategic untuk Peningkatan School Excellence Outcome Performance pada SMA Swasta di Jawa Barat',
+        recipient: 'Bapak/Ibu Kepala Sekolah\nSMA Swasta Terakreditasi A (Non-SPK) di Jawa Barat',
+        introParagraphs: [
+          'Bersama ini saya sampaikan bahwa saya Kiki Aryani bermaksud mengadakan penelitian tentang strategi keunggulan sekolah yang terpadu (integrated school excellence strategic) untuk meningkatkan capaian keunggulan sekolah (school excellence outcome performance) pada SMA swasta di Jawa Barat, dalam bentuk survei. Penelitian ini merupakan bagian dari disertasi saya dan semua pertimbangan etis telah diperhitungkan.',
+          'Sehubungan dengan hal tersebut, dimohon dengan segala hormat agar Bapak/Ibu berkenan meluangkan waktu untuk mengisi kuesioner ini. Tidak ada jawaban benar atau salah, mohon dijawab sesuai kondisi yang sebenarnya di sekolah Bapak/Ibu. Seluruh jawaban dijaga kerahasiaannya dan hanya digunakan untuk kepentingan akademik. Atas kesediaan Bapak/Ibu sekalian, saya ucapkan terima kasih yang sebesar-besarnya.',
+          'Apabila ada pertanyaan lebih lanjut, dapat menghubungi saya melalui telepon maupun WhatsApp nomor +6289656947532.'
+        ],
+        researcherName: 'Kiki Aryani',
+        researcherNim: 'NIM. 2408880',
+        researcherProgram: 'Program Studi S3 Manajemen',
+        researcherUniversity: 'Universitas Pendidikan Indonesia',
+        researcherRole: 'Kepala Bidang SDM dan Organisasi, Yayasan Badan Perguruan Indonesia (BPI)',
+        researcherPhone: '+6289656947532',
+        docYearLabel: 'Tahun Pelajaran 2025/2026',
+        closingNote: 'Terima kasih atas kesediaan dan waktu yang telah Bapak/Ibu luangkan untuk mengisi kuesioner ini. Partisipasi Bapak/Ibu sangat berarti bagi kelancaran penelitian ini dan pengembangan mutu pendidikan SMA swasta di Jawa Barat.'
+      },
+      instructions: [
+        {
+          title: 'Identitas Responden dan Deskripsi Sekolah',
+          text: 'Isilah data diri dan profil sekolah Bapak/Ibu pada Bagian 1 dan Bagian 2. Seluruh informasi dijaga kerahasiaannya.'
+        },
+        {
+          title: 'Cara Mengisi',
+          text: 'Untuk Bagian 1 dan Bagian 2, pilih opsi yang sesuai atau tuliskan jawaban pada tempat yang tersedia. Untuk Bagian 3 (Kuesioner Inti) yang terdiri atas lima kelompok (A sampai E), pilih salah satu angka dari skala 1 sampai 7 yang paling sesuai dengan kondisi sekolah Bapak/Ibu. Untuk Bagian 4 (Data Dokumen Sekolah), isilah sesuai dokumen sekolah pada Tahun Pelajaran 2025/2026 (kosongkan bila data tidak tersedia).'
+        },
+        {
+          title: 'Skala Penilaian',
+          text: 'Setiap butir pada Bagian 3 memiliki dua kata yang berlawanan di sisi kiri dan kanan skala. Angka 1 menunjukkan kondisi yang paling sesuai dengan kata di sisi kiri, angka 7 menunjukkan kondisi yang paling sesuai dengan kata di sisi kanan, dan angka 4 umumnya menunjukkan kondisi netral / sedang / cukup. Pasangan kata dapat berbeda antarkelompok, bahkan antarbutir pada kelompok A, sehingga mohon dibaca dengan saksama.'
+        },
+        {
+          title: 'Waktu Pengisian',
+          text: 'Diperkirakan waktu yang dibutuhkan sekitar 20 sampai 30 menit. Mohon diisi secara lengkap.'
+        },
+        {
+          title: 'Konsistensi',
+          text: 'Jawablah berdasarkan kondisi riil yang Bapak/Ibu ketahui dan alami di sekolah, bukan berdasarkan harapan atau asumsi. Tidak ada jawaban benar atau salah. Mohon seluruh butir pada Bagian 3 dijawab tanpa terlewat.'
+        }
+      ],
+      part1: [
+        { id: 'r1', label: 'Nama (boleh tidak diisi)', type: 'text', required: false, options: [] },
+        { id: 'r2', label: 'Jenis kelamin', type: 'radio', required: true, options: ['Laki-laki', 'Perempuan'] },
+        { id: 'r3', label: 'Usia', type: 'radio', required: true, options: ['≤ 39 tahun', '40–46 tahun', '47–53 tahun', '54–60 tahun', '≥ 61 tahun'] },
+        { id: 'r4', label: 'Pendidikan terakhir', type: 'radio', required: true, options: ['S1', 'S2', 'S3'] },
+        { id: 'r5', label: 'Jabatan saat ini', type: 'radio', required: true, options: ['Kepala Sekolah', 'Wakil Kepala Sekolah'] },
+        { id: 'r6', label: 'Lama menjabat pada jabatan saat ini', type: 'radio', required: true, options: ['≤ 2 tahun', '3–5 tahun', '6–9 tahun', '10–14 tahun', '≥ 15 tahun'] },
+        { id: 'r7', label: 'Lama bekerja di sekolah ini', type: 'radio', required: true, options: ['< 5 tahun', '5–9 tahun', '10–14 tahun', '15–19 tahun', '≥ 20 tahun'] }
+      ],
+      part2: [
+        { id: 's1', label: 'Nama sekolah (boleh tidak diisi)', type: 'text', required: false, options: [] },
+        { id: 's2', label: 'Nama Kabupaten/Kota', type: 'text', required: true, options: [] },
+        { id: 's3', label: 'Tahun berdiri sekolah', type: 'text', required: false, options: [] },
+        { id: 's4', label: 'Status wilayah sekolah', type: 'radio', required: true, options: ['Kota', 'Kabupaten'] },
+        { id: 's5', label: 'Jumlah peserta didik saat ini', type: 'radio', required: true, options: ['≤ 100', '101–200', '201–300', '301–450', '> 450'] },
+        { id: 's6', label: 'Jumlah guru dan tenaga kependidikan', type: 'radio', required: true, options: ['≤ 15', '16–25', '26–35', '36–50', '> 50'] },
+        { id: 's7', label: 'Kurikulum yang dijalankan', type: 'radio_other', required: true, options: ['Kurikulum Merdeka', 'Kurikulum Merdeka dengan penguatan tambahan (misalnya bilingual atau keagamaan)'] },
+        { id: 's8', label: 'Naungan', type: 'radio_other', required: true, options: ['Yayasan dengan banyak unit sekolah', 'Yayasan dengan satu sekolah'] },
+        { id: 's9', label: 'Ciri khas utama sekolah (pilih yang paling dominan)', type: 'radio_other', required: true, options: ['Umum', 'Berbasis keagamaan', 'Berasrama (boarding)', 'Berbasis olahraga atau seni', 'Berbasis teknologi'] },
+        { id: 's10', label: 'Kisaran SPP per bulan', type: 'radio', required: true, options: ['< Rp 500 ribu', 'Rp 500 ribu–1 juta', 'Rp 1–2 juta', 'Rp 2–3 juta', '> Rp 3 juta'] },
+        { id: 's11', label: 'Fokus strategis utama sekolah dalam 3 tahun terakhir (pilih yang paling dominan)', type: 'radio_other', required: true, options: ['Mempertahankan mutu akademik', 'Meningkatkan jumlah pendaftar', 'Mengembangkan program unggulan atau inovasi layanan', 'Memperkuat persiapan studi lanjut dan karier', 'Memenuhi regulasi dan akreditasi'] },
+        { id: 's12', label: 'Mitra kerja sama utama sekolah', type: 'radio_other', required: true, options: ['Perguruan tinggi', 'Dunia usaha dan industri', 'Sekolah lain', 'Lembaga bimbingan atau konsultan pendidikan', 'Belum ada'] }
+      ],
+      part3: [
+        {
+          id: 'varA',
+          code: 'A',
+          title: 'Educational External Stakeholder Influence (Tuntutan dan Harapan dari Luar Sekolah)',
+          definition: 'Situasi tuntutan dan harapan dari pemerintah serta orang tua dan masyarakat yang mempengaruhi sekolah. Tuntutan dari yayasan tidak termasuk.',
+          instruction: 'Pilih angka yang sesuai dengan penilaian Bapak/Ibu terhadap dampak kondisi eksternal bagi sekolah. Semakin menguntungkan/mendukung/peluang/berdampak positif ditunjukkan dengan skor yang semakin tinggi (sampai dengan 7), sebaliknya semakin merugikan/menghambat/ancaman/berdampak negatif ditunjukkan dengan skor yang semakin rendah (sampai dengan 1), angka 4 netral.',
+          dimensions: [
+            {
+              id: 'dimA1',
+              code: 'A.1',
+              title: 'Dimensi Regulatory Influence Pressure (Tuntutan Regulasi dan Akreditasi)',
+              description: 'Dampak berupa ancaman atau peluang dari aturan pemerintah dan standar akreditasi yang harus dipenuhi sekolah.',
+              items: [
+                { id: 'i1', code: 'RIP1', statement: 'Perubahan regulasi pemerintah dan standar akreditasi yang berlaku bagi sekolah saat ini.', leftLabel: 'Ancaman', rightLabel: 'Peluang' },
+                { id: 'i2', code: 'RIP2', statement: 'Kewajiban pelaporan dan penilaian eksternal oleh pemerintah terhadap sekolah.', leftLabel: 'Merugikan', rightLabel: 'Menguntungkan' }
+              ]
+            },
+            {
+              id: 'dimA2',
+              code: 'A.2',
+              title: 'Dimensi Professional Stakeholder Expectation Pressure (Standar Profesi, Pengawasan, dan Pembinaan)',
+              description: 'Dampak berupa hambatan atau dukungan dari standar profesi guru serta pengawasan dan pembinaan oleh pemerintah.',
+              items: [
+                { id: 'i3', code: 'PSEP1', statement: 'Perkembangan standar profesi dan tuntutan peningkatan kompetensi guru yang ditetapkan pemerintah.', leftLabel: 'Menghambat', rightLabel: 'Mendukung' },
+                { id: 'i4', code: 'PSEP2', statement: 'Pengawasan dan pembinaan oleh pengawas sekolah dan dinas pendidikan.', leftLabel: 'Dampak Negatif', rightLabel: 'Dampak Positif' }
+              ]
+            },
+            {
+              id: 'dimA3',
+              code: 'A.3',
+              title: 'Dimensi Community Expectation Pressure (Harapan Orang Tua dan Masyarakat)',
+              description: 'Dampak berupa ancaman atau peluang dari harapan orang tua dan masyarakat terhadap mutu layanan sekolah.',
+              items: [
+                { id: 'i5', code: 'CEP1', statement: 'Perubahan harapan orang tua dan masyarakat terhadap mutu layanan sekolah.', leftLabel: 'Ancaman', rightLabel: 'Peluang' },
+                { id: 'i6', code: 'CEP2', statement: 'Tuntutan transparansi dan keterlibatan publik dalam evaluasi sekolah.', leftLabel: 'Menghambat', rightLabel: 'Mendukung' }
+              ]
+            },
+            {
+              id: 'dimA4',
+              code: 'A.4',
+              title: 'Dimensi Market Positioning Pressure (Pilihan Sekolah dan Persaingan)',
+              description: 'Dampak berupa ancaman atau peluang dari cara orang tua memilih dan membandingkan sekolah, yang mendorong sekolah bersaing.',
+              items: [
+                { id: 'i7', code: 'MPP1', statement: 'Perbandingan sekolah ini dengan sekolah lain oleh orang tua saat memilih sekolah.', leftLabel: 'Dampak Negatif', rightLabel: 'Dampak Positif' },
+                { id: 'i8', code: 'MPP2', statement: 'Tuntutan orang tua terhadap keunggulan dan inovasi layanan sebagai dasar memilih sekolah.', leftLabel: 'Merugikan', rightLabel: 'Menguntungkan' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'varB',
+          code: 'B',
+          title: 'School Organizational Adaptive Capability (Kemampuan Adaptif Organisasi Sekolah)',
+          definition: 'Kondisi internal sekolah dalam menyesuaikan diri, yaitu menelaah data dan masukan, menindaklanjuti keputusan, menata ulang organisasi dan pembelajaran, serta mencoba cara baru. Pengaruh dari luar sekolah tidak termasuk.',
+          instruction: 'Pilih angka yang sesuai dengan penilaian Bapak/Ibu terhadap kekuatan/kelemahan internal sekolah. Semakin kuat/tinggi/siap/kondusif/baik/maksimal/memadai ditunjukkan dengan skor yang semakin tinggi (sampai dengan 7), sebaliknya semakin lemah/rendah/tidak siap/tidak kondusif/buruk/minimal/tidak memadai ditunjukkan dengan skor yang semakin rendah (sampai dengan 1), angka 4 netral.',
+          dimensions: [
+            {
+              id: 'dimB1',
+              code: 'B.1',
+              title: 'Dimensi Foresight Interpretation Capability (Telaah Data dan Masukan)',
+              description: 'Kondisi kemampuan sekolah menelaah data kinerja, hasil evaluasi diri, serta masukan guru dan peserta didik.',
+              items: [
+                { id: 'i9', code: 'FIC1', statement: 'Kemampuan sekolah menelaah data kinerja dan hasil evaluasi diri.', leftLabel: 'Lemah', rightLabel: 'Kuat' },
+                { id: 'i10', code: 'FIC2', statement: 'Pemanfaatan masukan guru dan peserta didik untuk perbaikan.', leftLabel: 'Minimal', rightLabel: 'Maksimal' }
+              ]
+            },
+            {
+              id: 'dimB2',
+              code: 'B.2',
+              title: 'Dimensi Decision Activation Capability (Tindak Lanjut dan Pelaksanaan Keputusan)',
+              description: 'Kondisi kemampuan sekolah menindaklanjuti keputusan serta membagi tugas dan sumber daya untuk melaksanakannya.',
+              items: [
+                { id: 'i11', code: 'DAC1', statement: 'Kesiapan sekolah menindaklanjuti keputusan yang telah diambil.', leftLabel: 'Tidak siap', rightLabel: 'Siap' },
+                { id: 'i12', code: 'DAC2', statement: 'Pembagian tugas dan sumber daya untuk melaksanakan keputusan.', leftLabel: 'Tidak memadai', rightLabel: 'Memadai' }
+              ]
+            },
+            {
+              id: 'dimB3',
+              code: 'B.3',
+              title: 'Dimensi Structural Reconfiguration Capability (Penataan Ulang Organisasi dan Sumber Daya)',
+              description: 'Kondisi kemampuan sekolah memperbarui struktur, SOP, kurikulum, jadwal, dan teknologi sesuai kebutuhan.',
+              items: [
+                { id: 'i13', code: 'SRC1', statement: 'Pembaruan struktur organisasi dan SOP sesuai kebutuhan.', leftLabel: 'Buruk', rightLabel: 'Baik' },
+                { id: 'i14', code: 'SRC2', statement: 'Kemampuan sekolah menata ulang kurikulum, jadwal, dan teknologi sesuai kebutuhan.', leftLabel: 'Rendah', rightLabel: 'Tinggi' }
+              ]
+            },
+            {
+              id: 'dimB4',
+              code: 'B.4',
+              title: 'Dimensi Learning Innovation Capability (Pembelajaran dan Kolaborasi)',
+              description: 'Kondisi budaya refleksi organisasi serta kolaborasi dan uji coba pendekatan baru oleh guru.',
+              items: [
+                { id: 'i15', code: 'LIC1', statement: 'Iklim refleksi dan evaluasi di tingkat organisasi.', leftLabel: 'Tidak kondusif', rightLabel: 'Kondusif' },
+                { id: 'i16', code: 'LIC2', statement: 'Kolaborasi guru dan uji coba pendekatan pembelajaran baru.', leftLabel: 'Lemah', rightLabel: 'Kuat' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'varC',
+          code: 'C',
+          title: 'Integrated School Excellence Strategic (Ketepatan Rumusan Strategi Keunggulan Sekolah)',
+          definition: 'Ketepatan dan keakuratan rumusan strategi keunggulan sekolah yang ditetapkan pimpinan, termasuk pilihan inovasi layanan dan posisi sekolah di mata masyarakat. Yang dinilai adalah rumusannya, bukan pelaksanaannya.',
+          instruction: 'Pilih angka yang sesuai dengan tingkat ketepatan dan keakuratan rumusan strategi yang ditetapkan sekolah. Semakin tepat/akurat ditunjukkan dengan skor yang semakin tinggi (sampai dengan 7), sebaliknya semakin tidak tepat/tidak akurat ditunjukkan dengan skor yang semakin rendah (sampai dengan 1), angka 4 netral.',
+          dimensions: [
+            {
+              id: 'dimC1',
+              code: 'C.1',
+              title: 'Dimensi Learning Personalization Strategic (Personalisasi Pembelajaran)',
+              description: 'Rumusan strategi sekolah tentang cara melayani kebutuhan belajar setiap peserta didik.',
+              items: [
+                { id: 'i17', code: 'LPS1', statement: 'Cara sekolah memetakan kebutuhan belajar peserta didik.', leftLabel: 'Sangat tidak akurat', rightLabel: 'Sangat akurat' },
+                { id: 'i18', code: 'LPS2', statement: 'Pilihan inovasi pembelajaran berdiferensiasi.', leftLabel: 'Sangat tidak tepat', rightLabel: 'Sangat tepat' },
+                { id: 'i19', code: 'LPS3', statement: 'Penyesuaian pembelajaran berdasarkan data peserta didik.', leftLabel: 'Sangat tidak akurat', rightLabel: 'Sangat akurat' }
+              ]
+            },
+            {
+              id: 'dimC2',
+              code: 'C.2',
+              title: 'Dimensi Digital Learning Architecture Strategic (Arsitektur Pembelajaran Digital)',
+              description: 'Rumusan strategi sekolah tentang platform, data, dan kompetensi digital untuk pembelajaran.',
+              items: [
+                { id: 'i20', code: 'DLAS1', statement: 'Pilihan platform pembelajaran digital.', leftLabel: 'Sangat tidak tepat', rightLabel: 'Sangat tepat' },
+                { id: 'i21', code: 'DLAS2', statement: 'Rumusan pemanfaatan data pembelajaran.', leftLabel: 'Sangat tidak akurat', rightLabel: 'Sangat akurat' },
+                { id: 'i22', code: 'DLAS3', statement: 'Rumusan penguatan kompetensi digital guru.', leftLabel: 'Sangat tidak tepat', rightLabel: 'Sangat tepat' }
+              ]
+            },
+            {
+              id: 'dimC3',
+              code: 'C.3',
+              title: 'Dimensi Institutional Positioning Strategic (Posisi Sekolah di Masyarakat)',
+              description: 'Rumusan strategi sekolah tentang nilai pembeda, posisi di mata masyarakat, dan keterpaduan peningkatan mutu layanan melalui inovasi.',
+              items: [
+                { id: 'i23', code: 'IPS1', statement: 'Penetapan nilai pembeda sekolah.', leftLabel: 'Sangat tidak tepat', rightLabel: 'Sangat tepat' },
+                { id: 'i24', code: 'IPS2', statement: 'Penetapan posisi sekolah di mata masyarakat dibanding sekolah lain.', leftLabel: 'Sangat tidak akurat', rightLabel: 'Sangat akurat' },
+                { id: 'i25', code: 'IPS3', statement: 'Keterpaduan peningkatan mutu layanan melalui inovasi dengan arah sekolah.', leftLabel: 'Sangat tidak tepat', rightLabel: 'Sangat tepat' }
+              ]
+            },
+            {
+              id: 'dimC4',
+              code: 'C.4',
+              title: 'Dimensi Ecosystem Engagement Strategic (Keterlibatan Ekosistem)',
+              description: 'Rumusan strategi sekolah dalam memilih mitra dan jejaring, yaitu industri, perguruan tinggi, orang tua, alumni, dan sekolah lain.',
+              items: [
+                { id: 'i26', code: 'EES1', statement: 'Pilihan mitra industri dan perguruan tinggi.', leftLabel: 'Sangat tidak tepat', rightLabel: 'Sangat tepat' },
+                { id: 'i27', code: 'EES2', statement: 'Rumusan sinergi dengan orang tua dan alumni.', leftLabel: 'Sangat tidak tepat', rightLabel: 'Sangat tepat' },
+                { id: 'i28', code: 'EES3', statement: 'Pilihan jejaring dan program bersama antarsekolah.', leftLabel: 'Sangat tidak tepat', rightLabel: 'Sangat tepat' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'varD',
+          code: 'D',
+          title: 'Comprehensive Learning and Career Innovation Program (Ketercapaian Program dan Kegiatan Sekolah)',
+          definition: 'Ketercapaian program dan kegiatan yang menjalankan strategi sekolah, baik di dalam kurikulum maupun di luar akademik, termasuk bekal untuk studi lanjut dan bekerja. Yang dinilai adalah kegiatan yang benar-benar berjalan di sekolah.',
+          instruction: 'Pilih angka yang sesuai dengan tingkat ketercapaian program dan kegiatan yang berjalan di sekolah. Semakin tinggi/baik/optimal/efektif/lancar ditunjukkan dengan skor yang semakin tinggi (sampai dengan 7), sebaliknya semakin rendah/buruk/tidak optimal/tidak efektif/tidak lancar ditunjukkan dengan skor yang semakin rendah (sampai dengan 1), angka 4 netral.',
+          dimensions: [
+            {
+              id: 'dimD1',
+              code: 'D.1',
+              title: 'Dimensi Learning Alignment Innovation Program (Penyelarasan Pembelajaran)',
+              description: 'Program di dalam kurikulum yang menyelaraskan pembelajaran, asesmen, dan intervensi akademik.',
+              items: [
+                { id: 'i29', code: 'LAIP1', statement: 'Ketercapaian tujuan penyelarasan kurikulum, pembelajaran, dan asesmen.', leftLabel: 'Rendah', rightLabel: 'Tinggi' },
+                { id: 'i30', code: 'LAIP2', statement: 'Penggunaan data asesmen untuk menentukan langkah pembelajaran berikutnya.', leftLabel: 'Sangat tidak optimal', rightLabel: 'Sangat optimal' },
+                { id: 'i31', code: 'LAIP3', statement: 'Ketercapaian program pengayaan dan remedial.', leftLabel: 'Sangat tidak efektif', rightLabel: 'Sangat efektif' }
+              ]
+            },
+            {
+              id: 'dimD2',
+              code: 'D.2',
+              title: 'Dimensi Holistic Development Innovation Program (Pengembangan Peserta Didik Menyeluruh)',
+              description: 'Kegiatan di luar akademik untuk karakter, bakat dan minat, serta kesejahteraan peserta didik.',
+              items: [
+                { id: 'i32', code: 'HDIP1', statement: 'Pelaksanaan program pengembangan karakter dan kepemimpinan peserta didik.', leftLabel: 'Sangat tidak lancar', rightLabel: 'Sangat lancar' },
+                { id: 'i33', code: 'HDIP2', statement: 'Hasil fasilitasi pengembangan bakat dan minat peserta didik.', leftLabel: 'Buruk', rightLabel: 'Baik' },
+                { id: 'i34', code: 'HDIP3', statement: 'Pelaksanaan layanan kesejahteraan dan kesehatan mental peserta didik.', leftLabel: 'Sangat tidak optimal', rightLabel: 'Sangat optimal' }
+              ]
+            },
+            {
+              id: 'dimD3',
+              code: 'D.3',
+              title: 'Dimensi Career Readiness Innovation Program (Kesiapan Studi Lanjut dan Kerja)',
+              description: 'Kegiatan yang membekali peserta didik untuk studi lanjut dan bekerja, termasuk kokurikuler yang terintegrasi dalam kurikulum.',
+              items: [
+                { id: 'i35', code: 'CRIP1', statement: 'Ketercapaian pemetaan minat bakat dan bimbingan karier peserta didik.', leftLabel: 'Sangat tidak efektif', rightLabel: 'Sangat efektif' },
+                { id: 'i36', code: 'CRIP2', statement: 'Pelaksanaan program persiapan studi lanjut (misalnya SNBP dan SNBT).', leftLabel: 'Sangat tidak lancar', rightLabel: 'Sangat lancar' },
+                { id: 'i37', code: 'CRIP3', statement: 'Ketercapaian kegiatan kokurikuler yang membekali peserta didik untuk bekerja.', leftLabel: 'Rendah', rightLabel: 'Tinggi' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'varE',
+          code: 'E',
+          title: 'School Excellence Outcome Performance (Capaian Keunggulan Sekolah)',
+          definition: 'Capaian sekolah, yaitu prestasi peserta didik, mutu proses pembelajaran, dan keberlangsungan sekolah yang tercermin dari minat pendaftar, peserta didik yang bertahan, dan kepuasan orang tua.',
+          instruction: 'Pilih angka yang sesuai dengan tingkat capaian sekolah. Semakin tinggi capaiannya ditunjukkan dengan skor yang semakin tinggi (sampai dengan 7), sebaliknya semakin rendah capaiannya ditunjukkan dengan skor yang semakin rendah (sampai dengan 1), angka 4 netral.',
+          dimensions: [
+            {
+              id: 'dimE1',
+              code: 'E.1',
+              title: 'Dimensi Learner Achievement Performance (Capaian Peserta Didik)',
+              description: 'Capaian prestasi akademik, prestasi non-akademik, dan lulusan.',
+              items: [
+                { id: 'i38', code: 'LAP1', statement: 'Capaian prestasi akademik peserta didik, dari lokal sampai internasional.', leftLabel: 'Sangat rendah', rightLabel: 'Sangat tinggi' },
+                { id: 'i39', code: 'LAP2', statement: 'Capaian prestasi non-akademik peserta didik, dari lokal sampai internasional.', leftLabel: 'Sangat rendah', rightLabel: 'Sangat tinggi' },
+                { id: 'i40', code: 'LAP3', statement: 'Capaian lulusan diterima di PTN, PTS unggul, atau pendidikan militer dan kedinasan.', leftLabel: 'Sangat rendah', rightLabel: 'Sangat tinggi' }
+              ]
+            },
+            {
+              id: 'dimE2',
+              code: 'E.2',
+              title: 'Dimensi Learning Management Performance (Pengelolaan Pembelajaran)',
+              description: 'Pengelolaan pembelajaran oleh guru dan kepala sekolah, yaitu perencanaan, refleksi, serta pengamatan dan umpan balik.',
+              items: [
+                { id: 'i41', code: 'LMP1', statement: 'Mutu perencanaan dan umpan balik guru dalam pembelajaran.', leftLabel: 'Sangat rendah', rightLabel: 'Sangat tinggi' },
+                { id: 'i42', code: 'LMP2', statement: 'Konsistensi guru merefleksikan dan memperbaiki pembelajaran.', leftLabel: 'Sangat rendah', rightLabel: 'Sangat tinggi' },
+                { id: 'i43', code: 'LMP3', statement: 'Intensitas pengamatan pembelajaran dan umpan balik kepala sekolah kepada guru.', leftLabel: 'Sangat rendah', rightLabel: 'Sangat tinggi' }
+              ]
+            },
+            {
+              id: 'dimE3',
+              code: 'E.3',
+              title: 'Dimensi Market & Stakeholder Performance (Pasar dan Pemangku Kepentingan)',
+              description: 'Minat pendaftar, ketahanan peserta didik sampai lulus, dan kepuasan orang tua.',
+              items: [
+                { id: 'i44', code: 'MSP1', statement: 'Rasio pendaftar terhadap daya tampung sekolah.', leftLabel: 'Sangat rendah', rightLabel: 'Sangat tinggi' },
+                { id: 'i45', code: 'MSP2', statement: 'Tingkat peserta didik yang bertahan sampai lulus.', leftLabel: 'Sangat rendah', rightLabel: 'Sangat tinggi' },
+                { id: 'i46', code: 'MSP3', statement: 'Tingkat kepuasan orang tua terhadap layanan sekolah.', leftLabel: 'Sangat rendah', rightLabel: 'Sangat tinggi' }
+              ]
+            }
+          ]
+        }
+      ],
+      part4: [
+        { id: 'd1', label: 'Nilai dan Tahun Akreditasi Terakhir', unit: 'Nilai / Tahun', placeholder: 'Contoh: 95 / 2024' },
+        { id: 'd2', label: 'Daya Tampung Peserta Didik Baru (SPMB/PPDB)', unit: 'Orang', placeholder: 'Contoh: 180' },
+        { id: 'd3', label: 'Jumlah Total Pendaftar Peserta Didik Baru', unit: 'Orang', placeholder: 'Contoh: 245' },
+        { id: 'd4', label: 'Jumlah Peserta Didik Baru yang Diterima dan Daftar Ulang', unit: 'Orang', placeholder: 'Contoh: 175' },
+        { id: 'd5', label: 'Jumlah Peserta Didik yang Keluar / Pindah dalam 1 Tahun Terakhir', unit: 'Orang', placeholder: 'Contoh: 3' },
+        { id: 'd6', label: 'Persentase Kelulusan Peserta Didik Angkatan Terakhir', unit: '%', placeholder: 'Contoh: 100' },
+        { id: 'd7', label: 'Persentase Lulusan Diterima di PTN / PTS Unggul / Kedinasan', unit: '%', placeholder: 'Contoh: 82' },
+        { id: 'd8', label: 'Jumlah Prestasi Akademik (Kab/Kota, Provinsi, Nasional, Internasional)', unit: 'Kejuaraan', placeholder: 'Contoh: 14' },
+        { id: 'd9', label: 'Jumlah Prestasi Non-Akademik (Kab/Kota, Provinsi, Nasional, Internasional)', unit: 'Kejuaraan', placeholder: 'Contoh: 21' },
+        { id: 'd10', label: 'Skor/Indeks Kepuasan Orang Tua (jika sekolah melakukan survei)', unit: 'Skor / Skala', placeholder: 'Contoh: 4.5 / 5.0' }
+      ]
+    };
+
+    /**
+     * ============================================================================
+     * STATE APLIKASI (IN-MEMORY)
+     * ============================================================================
+     */
+    let instrument = JSON.parse(JSON.stringify(INITIAL_INSTRUMENT));
+    let appMode = 'respondent'; // 'respondent' | 'admin'
+    let isAdminAuthenticated = false;
+
+    // State navigasi Responden
+    let respondentStep = 0; // 0: Pengantar, 1: Bagian 1, 2: Bagian 2, 3: Bagian 3, 4: Bagian 4, 5: Selesai
+    let activePart3VarIndex = 0;
+    let draftAnswers = { part1: {}, part2: {}, part3: {}, part4: {} };
+
+    // State navigasi Admin
+    let adminTab = 'meta'; // 'meta' | 'profile' | 'core' | 'docs' | 'results'
+    let adminActiveVarIndex = 0;
+
+    // Contoh 1 data respons demo agar peneliti langsung bisa melihat dashboard & ekspor CSV
+    let submittedResponses = [
+      {
+        id: 'resp-demo-1',
+        submittedAt: '15 Des 2026, 05:30',
+        isDemo: true,
+        part1: { r1: 'Dr. H. Ahmad Fauzi (Contoh)', r2: 'Laki-laki', r3: '47–53 tahun', r4: 'S2', r5: 'Kepala Sekolah', r6: '6–9 tahun', r7: '10–14 tahun' },
+        part2: { s1: 'SMA Swasta Harapan Bangsa (Contoh)', s2: 'Kota Bandung', s3: '1988', s4: 'Kota', s5: '301–450', s6: '36–50', s7: 'Kurikulum Merdeka dengan penguatan tambahan (misalnya bilingual atau keagamaan)', s8: 'Yayasan dengan banyak unit sekolah', s9: 'Umum', s10: 'Rp 1–2 juta', s11: 'Mengembangkan program unggulan atau inovasi layanan', s12: 'Perguruan tinggi' },
+        part3: {
+          RIP1: 6, RIP2: 5, PSEP1: 6, PSEP2: 6, CEP1: 5, CEP2: 5, MPP1: 6, MPP2: 6,
+          FIC1: 6, FIC2: 6, DAC1: 5, DAC2: 5, SRC1: 6, SRC2: 5, LIC1: 6, LIC2: 6,
+          LPS1: 5, LPS2: 6, LPS3: 5, DLAS1: 6, DLAS2: 5, DLAS3: 6, IPS1: 6, IPS2: 6, IPS3: 6, EES1: 6, EES2: 5, EES3: 5,
+          LAIP1: 6, LAIP2: 5, LAIP3: 6, HDIP1: 6, HDIP2: 6, HDIP3: 5, CRIP1: 6, CRIP2: 7, CRIP3: 5,
+          LAP1: 6, LAP2: 6, LAP3: 6, LMP1: 6, LMP2: 5, LMP3: 6, MSP1: 6, MSP2: 7, MSP3: 6
+        },
+        part4: { d1: '96 / 2023', d2: '144', d3: '210', d4: '144', d5: '2', d6: '100', d7: '85', d8: '18', d9: '24', d10: '4.6 / 5.0' }
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * FUNGSI UTILITAS
+     * ============================================================================
+     */
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function generateId(prefix) {
+      return prefix + '_' + Math.random().toString(36).slice(2, 9);
+    }
+
+    /** Menghitung total butir indikator pada Bagian 3 */
+    function getAllPart3Items() {
+      const list = [];
+      let number = 1;
+      instrument.part3.forEach((v, vIdx) => {
+        v.dimensions.forEach((d, dIdx) => {
+          d.items.forEach((item, iIdx) => {
+            list.push({ ...item, number: number++, varCode: v.code, dimCode: d.code, vIdx, dIdx, iIdx });
+          });
+        });
+      });
+      return list;
+    }
+
+    /** Menampilkan notifikasi toast tanpa alert() */
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const id = generateId('toast');
+      const styles = {
+        success: 'bg-emerald-600 text-white',
+        info: 'bg-primary-600 text-white',
+        warning: 'bg-amber-600 text-white',
+        error: 'bg-rose-600 text-white'
+      };
+      const el = document.createElement('div');
+      el.id = id;
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center justify-between gap-3 animate-fade ${styles[type] || styles.info}`;
+      el.innerHTML = `
+        <span>${escapeHtml(message)}</span>
+        <button onclick="this.parentElement.remove()" class="opacity-80 hover:opacity-100 shrink-0">&times;</button>
+      `;
+      container.appendChild(el);
+      setTimeout(() => {
+        const node = document.getElementById(id);
+        if (node) node.remove();
+      }, 3600);
+    }
+
+    /** Modal konfirmasi / dialog kustom (pengganti confirm/alert) */
+    function openGenericModal({ title, bodyHtml, footerHtml }) {
+      document.getElementById('modal-generic-title').textContent = title;
+      document.getElementById('modal-generic-body').innerHTML = bodyHtml;
+      document.getElementById('modal-generic-footer').innerHTML = footerHtml;
+      document.getElementById('modal-generic').classList.remove('hidden');
+    }
+
+    function closeGenericModal() {
+      document.getElementById('modal-generic').classList.add('hidden');
+    }
+
+    function openConfirmModal(title, message, onConfirmCallback, confirmText = 'Ya, Lanjutkan', danger = true) {
+      window.__pendingConfirm = onConfirmCallback;
+      openGenericModal({
+        title,
+        bodyHtml: `<p class="text-slate-600 leading-relaxed">${escapeHtml(message)}</p>`,
+        footerHtml: `
+          <button onclick="closeGenericModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-200">Batal</button>
+          <button onclick="executePendingConfirm()" class="px-4 py-2 rounded-xl text-sm font-semibold text-white ${danger ? 'bg-rose-600 hover:bg-rose-700' : 'bg-primary-600 hover:bg-primary-700'}">${escapeHtml(confirmText)}</button>
+        `
+      });
+    }
+
+    function executePendingConfirm() {
+      closeGenericModal();
+      if (typeof window.__pendingConfirm === 'function') {
+        const fn = window.__pendingConfirm;
+        window.__pendingConfirm = null;
+        fn();
+      }
+    }
+
+    /** Memperbarui judul di topbar dan footer sesuai meta terbaru */
+    function syncHeaderMeta() {
+      document.getElementById('nav-subtitle').textContent = instrument.meta.headerLabel || 'Kuesioner Penelitian';
+      document.getElementById('nav-title').textContent = instrument.meta.title || 'Instrumen Penelitian';
+      document.getElementById('footer-credit').textContent = `${instrument.meta.researcherName} • ${instrument.meta.researcherProgram} • ${instrument.meta.researcherUniversity}`;
+    }
+
+    /**
+     * ============================================================================
+     * NAVIGASI ANTARA MODE RESPONDEN DAN PANEL ADMIN
+     * ============================================================================
+     */
+    function requestAdminMode() {
+      if (isAdminAuthenticated) {
+        switchAppMode('admin');
+        return;
+      }
+      document.getElementById('input-admin-pin').value = '';
+      document.getElementById('pin-error').classList.add('hidden');
+      document.getElementById('modal-pin').classList.remove('hidden');
+      setTimeout(() => document.getElementById('input-admin-pin').focus(), 100);
+    }
+
+    function closePinModal() {
+      document.getElementById('modal-pin').classList.add('hidden');
+    }
+
+    function verifyAdminPin(e) {
+      e.preventDefault();
+      const val = document.getElementById('input-admin-pin').value.trim();
+      if (val === instrument.adminPin) {
+        isAdminAuthenticated = true;
+        closePinModal();
+        switchAppMode('admin');
+        showToast('Berhasil masuk ke Panel Admin Peneliti.', 'success');
+      } else {
+        document.getElementById('pin-error').classList.remove('hidden');
+      }
+    }
+
+    function logoutAdmin() {
+      isAdminAuthenticated = false;
+      switchAppMode('respondent');
+      showToast('Anda keluar dari Panel Admin.', 'info');
+    }
+
+    function switchAppMode(mode) {
+      appMode = mode;
+      const btnResp = document.getElementById('btn-mode-respondent');
+      const btnAdmin = document.getElementById('btn-mode-admin');
+      const viewResp = document.getElementById('view-respondent');
+      const viewAdmin = document.getElementById('view-admin');
+
+      if (mode === 'respondent') {
+        btnResp.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 bg-white text-primary-700 shadow-sm';
+        btnAdmin.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900';
+        viewResp.classList.remove('hidden');
+        viewAdmin.classList.add('hidden');
+        renderRespondentView();
+      } else {
+        btnAdmin.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 bg-white text-primary-700 shadow-sm';
+        btnResp.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900';
+        viewAdmin.classList.remove('hidden');
+        viewResp.classList.add('hidden');
+        renderAdminView();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * ============================================================================
+     * RENDER MODE RESPONDEN (KUESIONER INTERAKTIF)
+     * ============================================================================
+     */
+    function setRespondentStep(step) {
+      respondentStep = step;
+      renderRespondentView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderRespondentView() {
+      syncHeaderMeta();
+      const container = document.getElementById('view-respondent');
+      const allCoreItems = getAllPart3Items();
+      const answeredCore = allCoreItems.filter(it => draftAnswers.part3[it.code] !== undefined).length;
+      const progressPct = allCoreItems.length ? Math.round((answeredCore / allCoreItems.length) * 100) : 0;
+
+      const steps = [
+        { idx: 0, label: 'Pengantar' },
+        { idx: 1, label: 'Bag. 1: Responden' },
+        { idx: 2, label: 'Bag. 2: Sekolah' },
+        { idx: 3, label: `Bag. 3: Inti (${answeredCore}/${allCoreItems.length})` },
+        { idx: 4, label: 'Bag. 4: Dokumen' }
+      ];
+
+      let html = '';
+
+      // Stepper Navigasi Bagian (kecuali di halaman selesai)
+      if (respondentStep < 5) {
+        html += `
+          <div class="bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 mb-6 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap gap-1.5">
+                ${steps.map(s => `
+                  <button onclick="setRespondentStep(${s.idx})"
+                    class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all ${respondentStep === s.idx
+                      ? 'bg-primary-600 text-white shadow-sm'
+                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+                    ${escapeHtml(s.label)}
+                  </button>
+                `).join('')}
+              </div>
+              <button onclick="printFullQuestionnaire()" class="px-3 py-2 rounded-xl text-xs font-medium text-slate-600 border border-slate-200 hover:bg-slate-50 flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                </svg>
+                <span>Cetak / PDF</span>
+              </button>
+            </div>
+            <!-- Progress Bar Butir Inti -->
+            <div class="flex items-center gap-3">
+              <div class="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full bg-primary-600 rounded-full transition-all duration-300" style="width: ${progressPct}%"></div>
+              </div>
+              <span class="text-xs font-semibold text-slate-600 shrink-0">Kuesioner Inti: ${progressPct}%</span>
+            </div>
+          </div>
+        `;
+      }
+
+      // Render konten sesuai langkah aktif
+      if (respondentStep === 0) {
+        html += renderStepIntro();
+      } else if (respondentStep === 1) {
+        html += renderProfileQuestions('part1', 'BAGIAN 1: IDENTITAS RESPONDEN', 'Isilah data diri Bapak/Ibu atau pilih opsi yang sesuai. Seluruh informasi dijaga kerahasiaannya.', 0, 2);
+      } else if (respondentStep === 2) {
+        html += renderProfileQuestions('part2', 'BAGIAN 2: DESKRIPSI SEKOLAH', 'Isilah sesuai dengan sekolah tempat Bapak/Ibu bekerja saat ini.', 1, 3);
+      } else if (respondentStep === 3) {
+        html += renderStepPart3(allCoreItems);
+      } else if (respondentStep === 4) {
+        html += renderStepPart4();
+      } else {
+        html += renderStepSuccess();
+      }
+
+      container.innerHTML = html;
+    }
+
+    /** STEP 0: PENGANTAR & PETUNJUK */
+    function renderStepIntro() {
+      const m = instrument.meta;
+      return `
+        <div class="space-y-6 animate-fade">
+          <!-- Kartu Sampul & Pengantar -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="bg-gradient-to-r from-primary-700 to-primary-800 text-white px-6 sm:px-8 py-7">
+              <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-semibold tracking-wider uppercase mb-3">${escapeHtml(m.headerLabel)}</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold leading-snug">${escapeHtml(m.title)}</h2>
+            </div>
+            <div class="p-6 sm:p-8 space-y-5 text-sm sm:text-base text-slate-700 leading-relaxed">
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 font-medium text-slate-800 whitespace-pre-line">Kepada Yth.
+${escapeHtml(m.recipient)}</div>
+
+              <p class="font-medium text-slate-800">Dengan hormat,</p>
+              ${m.introParagraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('')}
+
+              <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                  <p class="text-slate-500 text-sm mb-2">Hormat saya,</p>
+                  <p class="font-bold text-slate-900 text-base">${escapeHtml(m.researcherName)}</p>
+                  <p class="text-sm text-slate-600">${escapeHtml(m.researcherNim)}</p>
+                  <p class="text-sm text-slate-600">${escapeHtml(m.researcherProgram)} &bull; ${escapeHtml(m.researcherUniversity)}</p>
+                  ${m.researcherRole ? `<p class="text-xs text-slate-500 mt-0.5">${escapeHtml(m.researcherRole)}</p>` : ''}
+                </div>
+                ${m.researcherPhone ? `
+                  <div class="px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium">
+                    Kontak Peneliti (Telp/WA): <span class="font-bold">${escapeHtml(m.researcherPhone)}</span>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          </div>
+
+          <!-- Kartu Petunjuk Umum -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+            <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-primary-100 text-primary-700 flex items-center justify-center text-sm font-bold">i</span>
+              PETUNJUK UMUM PENGISIAN
+            </h3>
+            <ol class="space-y-3">
+              ${instrument.instructions.map((ins, i) => `
+                <li class="flex gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                  <span class="w-6 h-6 rounded-full bg-primary-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+                  <div class="text-sm leading-relaxed">
+                    <p class="font-semibold text-slate-900">${escapeHtml(ins.title)}</p>
+                    <p class="text-slate-600 mt-0.5">${escapeHtml(ins.text)}</p>
+                  </div>
+                </li>
+              `).join('')}
+            </ol>
+
+            <div class="mt-6 flex justify-end">
+              <button onclick="setRespondentStep(1)" class="px-6 py-3 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-semibold text-sm shadow-sm flex items-center gap-2">
+                <span>Mulai Mengisi Bagian 1</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /** STEP 1 & 2: IDENTITAS RESPONDEN & DESKRIPSI SEKOLAH */
+    function renderProfileQuestions(partKey, heading, subtitle, prevStep, nextStep) {
+      const fields = instrument[partKey];
+      const answers = draftAnswers[partKey];
+
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 animate-fade">
+          <div class="mb-6 pb-4 border-b border-slate-200">
+            <h2 class="text-xl font-bold text-slate-900">${escapeHtml(heading)}</h2>
+            <p class="text-sm text-slate-500 mt-1">${escapeHtml(subtitle)}</p>
+          </div>
+
+          <div class="space-y-6">
+            ${fields.map((q, idx) => {
+              const currentVal = answers[q.id] || '';
+              const isOtherSelected = q.type === 'radio_other' && currentVal && !q.options.includes(currentVal);
+              const otherText = isOtherSelected ? currentVal.replace(/^Lainnya:\s*/, '') : '';
+
+              return `
+                <div class="p-4 sm:p-5 rounded-xl bg-slate-50/80 border border-slate-200">
+                  <label class="block text-sm font-semibold text-slate-900 mb-3">
+                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-primary-100 text-primary-700 text-xs font-bold mr-2">${idx + 1}</span>
+                    ${escapeHtml(q.label)}
+                    ${q.required ? '<span class="text-rose-500 ml-1">*</span>' : ''}
+                  </label>
+
+                  ${q.type === 'text' ? `
+                    <input type="text" value="${escapeHtml(currentVal)}"
+                      oninput="updateProfileAnswer('${partKey}', '${q.id}', this.value)"
+                      placeholder="Tuliskan jawaban di sini..."
+                      class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none text-sm">
+                  ` : `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      ${q.options.map(opt => {
+                        const checked = currentVal === opt;
+                        return `
+                          <label class="flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all ${checked
+                            ? 'bg-primary-50 border-primary-500 text-primary-900 font-medium shadow-sm'
+                            : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300'}">
+                            <input type="radio" name="${partKey}_${q.id}" value="${escapeHtml(opt)}" ${checked ? 'checked' : ''}
+                              onchange="updateProfileAnswer('${partKey}', '${q.id}', this.value); renderRespondentView();"
+                              class="w-4 h-4 text-primary-600 focus:ring-primary-500">
+                            <span class="text-sm">${escapeHtml(opt)}</span>
+                          </label>
+                        `;
+                      }).join('')}
+
+                      ${q.type === 'radio_other' ? `
+                        <div class="sm:col-span-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-3 rounded-xl border ${isOtherSelected
+                          ? 'bg-primary-50 border-primary-500'
+                          : 'bg-white border-slate-200'}">
+                          <label class="flex items-center gap-3 cursor-pointer shrink-0">
+                            <input type="radio" name="${partKey}_${q.id}" value="__other__" ${isOtherSelected ? 'checked' : ''}
+                              onchange="updateProfileAnswer('${partKey}', '${q.id}', 'Lainnya: '); renderRespondentView();"
+                              class="w-4 h-4 text-primary-600 focus:ring-primary-500">
+                            <span class="text-sm font-medium text-slate-700">Lainnya:</span>
+                          </label>
+                          <input type="text" value="${escapeHtml(otherText)}" placeholder="Sebutkan lainnya..."
+                            onfocus="if (!draftAnswers['${partKey}']['${q.id}'] || instrument['${partKey}'].find(x=>x.id==='${q.id}').options.includes(draftAnswers['${partKey}']['${q.id}'])) { updateProfileAnswer('${partKey}', '${q.id}', 'Lainnya: '); }"
+                            oninput="updateProfileAnswer('${partKey}', '${q.id}', 'Lainnya: ' + this.value)"
+                            class="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-primary-500 outline-none">
+                        </div>
+                      ` : ''}
+                    </div>
+                  `}
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="mt-8 flex items-center justify-between gap-3 pt-4 border-t border-slate-200">
+            <button onclick="setRespondentStep(${prevStep})" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium text-sm">
+              &larr; Sebelumnya
+            </button>
+            <button onclick="setRespondentStep(${nextStep})" class="px-6 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-semibold text-sm shadow-sm">
+              Lanjut &rarr;
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateProfileAnswer(partKey, fieldId, value) {
+      draftAnswers[partKey][fieldId] = value;
+    }
+
+    /** STEP 3: KUESIONER INTI (KELOMPOK A–E, SKALA 1–7 SEMANTIK DIFERENSIAL) */
+    function renderStepPart3(allCoreItems) {
+      if (!instrument.part3.length) {
+        return `<div class="bg-white rounded-2xl p-8 text-center text-slate-500 border border-slate-200">Belum ada kelompok variabel pada Bagian 3. Tambahkan melalui Panel Admin.</div>`;
+      }
+      if (activePart3VarIndex >= instrument.part3.length) activePart3VarIndex = 0;
+
+      const activeVar = instrument.part3[activePart3VarIndex];
+
+      // Hitung nomor urut global untuk item-item dalam variabel aktif
+      const itemNumberMap = {};
+      allCoreItems.forEach(it => { itemNumberMap[it.id] = it.number; });
+
+      return `
+        <div class="space-y-5 animate-fade">
+          <!-- Tab Kelompok Variabel A - E -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">Pilih Kelompok Kuesioner Inti (Bagian 3)</p>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+              ${instrument.part3.map((v, idx) => {
+                const vItems = v.dimensions.flatMap(d => d.items);
+                const vAnswered = vItems.filter(it => draftAnswers.part3[it.code] !== undefined).length;
+                const isComplete = vItems.length > 0 && vAnswered === vItems.length;
+                const isActive = idx === activePart3VarIndex;
+                return `
+                  <button onclick="activePart3VarIndex = ${idx}; renderRespondentView(); window.scrollTo({top: 0, behavior: 'smooth'});"
+                    class="p-3 rounded-xl border text-left transition-all ${isActive
+                      ? 'bg-primary-600 border-primary-600 text-white shadow-sm'
+                      : isComplete
+                        ? 'bg-emerald-50 border-emerald-200 text-emerald-900 hover:bg-emerald-100'
+                        : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'}">
+                    <div class="flex items-center justify-between">
+                      <span class="text-sm font-bold">Kelompok ${escapeHtml(v.code)}</span>
+                      <span class="text-xs font-semibold px-1.5 py-0.5 rounded-md ${isActive ? 'bg-white/20 text-white' : isComplete ? 'bg-emerald-200 text-emerald-900' : 'bg-slate-200 text-slate-700'}">
+                        ${vAnswered}/${vItems.length}
+                      </span>
+                    </div>
+                    <p class="text-[11px] truncate mt-1 ${isActive ? 'text-primary-100' : 'text-slate-500'}">${escapeHtml(v.title)}</p>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Header Variabel Aktif -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="bg-primary-700 text-white px-6 py-5">
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-primary-500 text-xs font-bold mb-2">KELOMPOK ${escapeHtml(activeVar.code)}</span>
+              <h2 class="text-lg sm:text-xl font-bold leading-snug">${escapeHtml(activeVar.title)}</h2>
+              <p class="text-sm text-slate-300 mt-2 leading-relaxed">${escapeHtml(activeVar.definition)}</p>
+            </div>
+            <div class="bg-amber-50 border-b border-amber-200 px-6 py-3.5 text-xs sm:text-sm text-amber-900 leading-relaxed">
+              <strong>Petunjuk Pengisian Kelompok ${escapeHtml(activeVar.code)}:</strong> ${escapeHtml(activeVar.instruction)}
+            </div>
+
+            <!-- Daftar Dimensi & Indikator -->
+            <div class="p-4 sm:p-6 space-y-8">
+              ${activeVar.dimensions.map(dim => `
+                <div class="space-y-4">
+                  <div class="border-l-4 border-primary-600 pl-4 py-1">
+                    <h3 class="text-base font-bold text-slate-900">${escapeHtml(dim.code)} &mdash; ${escapeHtml(dim.title)}</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">${escapeHtml(dim.description)}</p>
+                  </div>
+
+                  <div class="space-y-4">
+                    ${dim.items.map(item => {
+                      const val = draftAnswers.part3[item.code];
+                      const globalNum = itemNumberMap[item.id] || '-';
+                      return `
+                        <div id="item-card-${escapeHtml(item.code)}" class="p-4 sm:p-5 rounded-2xl border transition-all ${val
+                          ? 'bg-white border-primary-200 shadow-sm'
+                          : 'bg-slate-50/70 border-slate-200'}">
+                          <div class="flex items-start gap-3 mb-4">
+                            <span class="px-2.5 py-1 rounded-lg bg-primary-700 text-white text-xs font-bold shrink-0">${globalNum}</span>
+                            <div class="min-w-0 flex-1">
+                              <span class="inline-block text-[11px] font-bold tracking-wider uppercase text-primary-700 bg-primary-50 px-2 py-0.5 rounded mb-1">${escapeHtml(item.code)}</span>
+                              <p class="text-sm sm:text-base font-medium text-slate-900 leading-snug">${escapeHtml(item.statement)}</p>
+                            </div>
+                          </div>
+
+                          <!-- Skala Semantik Diferensial 1 - 7 -->
+                          <div class="bg-white rounded-xl border border-slate-200 p-3 sm:p-4">
+                            <div class="flex items-center justify-between text-xs font-semibold mb-2.5 gap-2">
+                              <span class="text-rose-700 bg-rose-50 px-2.5 py-1 rounded-lg border border-rose-100">&larr; 1: ${escapeHtml(item.leftLabel)}</span>
+                              <span class="hidden sm:inline text-slate-400 font-normal">4: Netral / Sedang</span>
+                              <span class="text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-100 text-right">7: ${escapeHtml(item.rightLabel)} &rarr;</span>
+                            </div>
+
+                            <div class="grid grid-cols-7 gap-1.5 sm:gap-2">
+                              ${[1, 2, 3, 4, 5, 6, 7].map(score => {
+                                const selected = val === score;
+                                return `
+                                  <button type="button" onclick="selectScaleScore('${escapeHtml(item.code)}', ${score})"
+                                    class="min-h-[46px] rounded-xl font-bold text-sm sm:text-base transition-all border flex flex-col items-center justify-center ${selected
+                                      ? 'bg-primary-600 text-white border-primary-600 shadow-md scale-[1.03]'
+                                      : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-primary-400 hover:bg-primary-50'}">
+                                    <span>${score}</span>
+                                  </button>
+                                `;
+                              }).join('')}
+                            </div>
+                          </div>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Navigasi Antarkelompok A -> E -->
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+              ${activePart3VarIndex > 0 ? `
+                <button onclick="activePart3VarIndex--; renderRespondentView(); window.scrollTo({top: 0, behavior: 'smooth'});"
+                  class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 text-sm font-medium">
+                  &larr; Kelompok ${escapeHtml(instrument.part3[activePart3VarIndex - 1].code)}
+                </button>
+              ` : `
+                <button onclick="setRespondentStep(2)" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 text-sm font-medium">
+                  &larr; Bagian 2
+                </button>
+              `}
+
+              ${activePart3VarIndex < instrument.part3.length - 1 ? `
+                <button onclick="activePart3VarIndex++; renderRespondentView(); window.scrollTo({top: 0, behavior: 'smooth'});"
+                  class="px-5 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold shadow-sm">
+                  Lanjut ke Kelompok ${escapeHtml(instrument.part3[activePart3VarIndex + 1].code)} &rarr;
+                </button>
+              ` : `
+                <button onclick="setRespondentStep(4)"
+                  class="px-5 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold shadow-sm">
+                  Lanjut ke Bagian 4 (Dokumen) &rarr;
+                </button>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectScaleScore(code, score) {
+      draftAnswers.part3[code] = score;
+      renderRespondentView();
+    }
+
+    /** STEP 4: DATA DOKUMEN SEKOLAH & SUBMIT */
+    function renderStepPart4() {
+      const allCoreItems = getAllPart3Items();
+      const missingCore = allCoreItems.filter(it => draftAnswers.part3[it.code] === undefined);
+
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 animate-fade">
+          <div class="mb-6 pb-4 border-b border-slate-200">
+            <h2 class="text-xl font-bold text-slate-900">BAGIAN 4: DATA DOKUMEN SEKOLAH (${escapeHtml(instrument.meta.docYearLabel)})</h2>
+            <p class="text-sm text-slate-500 mt-1">Isilah data berikut berdasarkan dokumen resmi sekolah pada ${escapeHtml(instrument.meta.docYearLabel)}. Kosongkan apabila data tidak tersedia.</p>
+          </div>
+
+          <div class="space-y-4">
+            ${instrument.part4.map((doc, idx) => `
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="md:col-span-7 flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-md bg-primary-100 text-primary-700 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                  <label class="text-sm font-medium text-slate-800">${escapeHtml(doc.label)}</label>
+                </div>
+                <div class="md:col-span-5 flex items-center gap-2">
+                  <input type="text" value="${escapeHtml(draftAnswers.part4[doc.id] || '')}"
+                    oninput="draftAnswers.part4['${doc.id}'] = this.value"
+                    placeholder="${escapeHtml(doc.placeholder || 'Isi angka / keterangan...')}"
+                    class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-primary-500 outline-none">
+                  <span class="text-xs font-semibold text-slate-500 bg-slate-200/70 px-2.5 py-2 rounded-lg shrink-0">${escapeHtml(doc.unit)}</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Peringatan jika ada butir Bagian 3 yang belum diisi -->
+          ${missingCore.length > 0 ? `
+            <div class="mt-6 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm">
+              <p class="font-bold">Perhatian: Masih ada ${missingCore.length} butir pada Bagian 3 yang belum dijawab.</p>
+              <p class="text-xs mt-1">Kode butir yang belum diisi: ${missingCore.slice(0, 12).map(m => m.code).join(', ')}${missingCore.length > 12 ? ', dll.' : ''}</p>
+              <button onclick="jumpToFirstMissing()" class="mt-2.5 px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold">
+                Lengkapi Butir yang Terlewat
+              </button>
+            </div>
+          ` : `
+            <div class="mt-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium">
+              Seluruh ${allCoreItems.length} butir Kuesioner Inti (Bagian 3) sudah lengkap terjawab. Silakan kirim jawaban Anda.
+            </div>
+          `}
+
+          <div class="mt-8 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <button onclick="setRespondentStep(3)" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium text-sm">
+              &larr; Kembali ke Bagian 3
+            </button>
+            <button onclick="submitQuestionnaire()" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>Kirim Jawaban Kuesioner</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function jumpToFirstMissing() {
+      const allCoreItems = getAllPart3Items();
+      const first = allCoreItems.find(it => draftAnswers.part3[it.code] === undefined);
+      if (first) {
+        activePart3VarIndex = first.vIdx;
+        respondentStep = 3;
+        renderRespondentView();
+        setTimeout(() => {
+          const el = document.getElementById('item-card-' + first.code);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 120);
+      }
+    }
+
+    function submitQuestionnaire() {
+      const allCoreItems = getAllPart3Items();
+      const missingCore = allCoreItems.filter(it => draftAnswers.part3[it.code] === undefined);
+
+      if (missingCore.length > 0) {
+        openConfirmModal(
+          'Butir Kuesioner Inti Belum Lengkap',
+          `Masih ada ${missingCore.length} butir pada Bagian 3 yang belum diisi. Apakah Anda tetap ingin mengirim jawaban sekarang atau kembali untuk melengkapinya?`,
+          () => finalizeSubmit(),
+          'Tetap Kirim Jawaban',
+          false
+        );
+        return;
+      }
+      finalizeSubmit();
+    }
+
+    let sedangMengirim = false;
+    let idKiriman = null; // tetap sama saat kirim ulang agar tidak dobel
+
+    async function kirimKeSpreadsheet() {
+      const d = draftAnswers;
+      const kolom = [
+        ...instrument.part1.map(q => ['P1_' + q.label, d.part1[q.id] || '']),
+        ...instrument.part2.map(q => ['P2_' + q.label, d.part2[q.id] || '']),
+        ...getAllPart3Items().map(it => [it.code, d.part3[it.code] ?? '']),
+        ...instrument.part4.map(x => ['DOC_' + x.label, d.part4[x.id] || ''])
+      ];
+      const res = await fetch(URL_SPREADSHEET, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ id: idKiriman, kolom })
+      });
+      const hasil = await res.json();
+      if (!hasil.ok) throw new Error(hasil.error || 'Ditolak server');
+    }
+
+    async function finalizeSubmit() {
+      if (sedangMengirim) return;
+      if (!URL_SPREADSHEET) {
+        showToast('Spreadsheet belum disambungkan. Jawaban belum terkirim.', 'error');
+        return;
+      }
+      sedangMengirim = true;
+      idKiriman = idKiriman || generateId('resp') + Date.now();
+      showToast('Mengirim jawaban, mohon tunggu...', 'info');
+      try {
+        await kirimKeSpreadsheet();
+      } catch (err) {
+        console.error(err);
+        showToast('Gagal mengirim. Jawaban masih ada, periksa internet lalu klik Kirim lagi.', 'error');
+        return;
+      } finally {
+        sedangMengirim = false;
+      }
+      idKiriman = null;
+      const now = new Date();
+      const formattedDate = now.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) +
+        ', ' + now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+
+      submittedResponses.unshift({
+        id: generateId('resp'),
+        submittedAt: formattedDate,
+        isDemo: false,
+        part1: JSON.parse(JSON.stringify(draftAnswers.part1)),
+        part2: JSON.parse(JSON.stringify(draftAnswers.part2)),
+        part3: JSON.parse(JSON.stringify(draftAnswers.part3)),
+        part4: JSON.parse(JSON.stringify(draftAnswers.part4))
+      });
+
+      draftAnswers = { part1: {}, part2: {}, part3: {}, part4: {} };
+      activePart3VarIndex = 0;
+      respondentStep = 5;
+      renderRespondentView();
+      showToast('Jawaban kuesioner berhasil disimpan!', 'success');
+    }
+
+    /** STEP 5: HALAMAN TERIMA KASIH */
+    function renderStepSuccess() {
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 sm:p-12 text-center max-w-2xl mx-auto animate-fade">
+          <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-5">
+            <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+          </div>
+          <h2 class="text-2xl font-extrabold text-slate-900 mb-3">Terima Kasih atas Partisipasi Bapak/Ibu!</h2>
+          <p class="text-slate-600 leading-relaxed mb-8">${escapeHtml(instrument.meta.closingNote)}</p>
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button onclick="setRespondentStep(0)" class="px-5 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-semibold text-sm shadow-sm">
+              Isi Kuesioner Baru
+            </button>
+            <button onclick="requestAdminMode()" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 font-semibold text-sm">
+              Lihat Hasil di Panel Admin
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * RENDER PANEL ADMIN PENELITI (EDITOR LENGKAP + HASIL + EKSPOR)
+     * ============================================================================
+     */
+    function setAdminTab(tab) {
+      adminTab = tab;
+      renderAdminView();
+    }
+
+    function renderAdminView() {
+      syncHeaderMeta();
+      const container = document.getElementById('view-admin');
+      const totalItems = getAllPart3Items().length;
+
+      const tabs = [
+        { id: 'meta', label: 'Pengantar & Identitas', badge: '' },
+        { id: 'profile', label: 'Bagian 1 & 2', badge: `${instrument.part1.length + instrument.part2.length}` },
+        { id: 'core', label: 'Bagian 3 (Inti A–E)', badge: `${totalItems}` },
+        { id: 'docs', label: 'Bagian 4 (Dokumen)', badge: `${instrument.part4.length}` },
+        { id: 'results', label: 'Hasil & Ekspor', badge: `${submittedResponses.length}` }
+      ];
+
+      let html = `
+        <div class="space-y-6 animate-fade">
+          <!-- Header Panel Admin -->
+          <div class="bg-primary-700 text-white rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-semibold border border-emerald-500/30">Mode Editor Aktif</span>
+                <span class="text-xs text-slate-400">Perubahan langsung sinkron ke tampilan Responden</span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-extrabold">Panel Admin Peneliti</h2>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="exportInstrumentJSON()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold flex items-center gap-1.5 transition-all">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                <span>Backup JSON</span>
+              </button>
+              <label class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-all">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                <span>Muat JSON</span>
+                <input type="file" accept=".json" onchange="importInstrumentJSON(event)" class="hidden">
+              </label>
+              <button onclick="printFullQuestionnaire()" class="px-3.5 py-2 rounded-xl bg-primary-600 hover:bg-primary-500 text-xs font-semibold flex items-center gap-1.5 transition-all">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                <span>Cetak Kuesioner</span>
+              </button>
+              <button onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl bg-rose-600/80 hover:bg-rose-600 text-xs font-semibold transition-all">
+                Kunci Panel
+              </button>
+            </div>
+          </div>
+
+          <!-- Navigasi Tab Admin -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-2 flex flex-wrap gap-1.5 shadow-sm">
+            ${tabs.map(t => `
+              <button onclick="setAdminTab('${t.id}')"
+                class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 ${adminTab === t.id
+                  ? 'bg-primary-600 text-white shadow-sm'
+                  : 'text-slate-600 hover:bg-slate-100'}">
+                <span>${escapeHtml(t.label)}</span>
+                ${t.badge ? `<span class="px-2 py-0.5 rounded-full text-[11px] ${adminTab === t.id ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700'}">${t.badge}</span>` : ''}
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Konten Tab Admin -->
+          <div id="admin-tab-content">
+            ${adminTab === 'meta' ? renderAdminMetaTab() : ''}
+            ${adminTab === 'profile' ? renderAdminProfileTab() : ''}
+            ${adminTab === 'core' ? renderAdminCoreTab() : ''}
+            ${adminTab === 'docs' ? renderAdminDocsTab() : ''}
+            ${adminTab === 'results' ? renderAdminResultsTab() : ''}
+          </div>
+        </div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    /** ADMIN TAB 1: PENGANTAR, IDENTITAS PENELITI, PETUNJUK & PIN */
+    function renderAdminMetaTab() {
+      const m = instrument.meta;
+      return `
+        <div class="space-y-6">
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+              <h3 class="text-lg font-bold text-slate-900">Informasi Judul & Kata Pengantar</h3>
+              <button onclick="confirmResetInstrument()" class="text-xs font-semibold text-rose-600 hover:underline">Reset ke Template Awal</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Label Header Lampiran</label>
+                <input type="text" value="${escapeHtml(m.headerLabel)}" oninput="instrument.meta.headerLabel = this.value; syncHeaderMeta();"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-primary-500 outline-none">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Periode Data Dokumen (Bagian 4)</label>
+                <input type="text" value="${escapeHtml(m.docYearLabel)}" oninput="instrument.meta.docYearLabel = this.value"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-primary-500 outline-none">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Judul Penelitian</label>
+              <textarea rows="2" oninput="instrument.meta.title = this.value; syncHeaderMeta();"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-primary-500 outline-none">${escapeHtml(m.title)}</textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Sasaran Responden (Kepada Yth.)</label>
+              <textarea rows="2" oninput="instrument.meta.recipient = this.value"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-primary-500 outline-none">${escapeHtml(m.recipient)}</textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Isi Kata Pengantar (pisahkan paragraf dengan baris kosong)</label>
+              <textarea rows="6" oninput="instrument.meta.introParagraphs = this.value.split(/\\n\\s*\\n/).map(s => s.trim()).filter(Boolean)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-primary-500 outline-none">${escapeHtml(m.introParagraphs.join('\n\n'))}</textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-2 border-t border-slate-100">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Peneliti</label>
+                <input type="text" value="${escapeHtml(m.researcherName)}" oninput="instrument.meta.researcherName = this.value; syncHeaderMeta();"
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-primary-500 outline-none">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">NIM / ID Peneliti</label>
+                <input type="text" value="${escapeHtml(m.researcherNim)}" oninput="instrument.meta.researcherNim = this.value"
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-primary-500 outline-none">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Nomor Telepon / WhatsApp</label>
+                <input type="text" value="${escapeHtml(m.researcherPhone)}" oninput="instrument.meta.researcherPhone = this.value"
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-primary-500 outline-none">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Program Studi</label>
+                <input type="text" value="${escapeHtml(m.researcherProgram)}" oninput="instrument.meta.researcherProgram = this.value; syncHeaderMeta();"
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-primary-500 outline-none">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Universitas / Instansi</label>
+                <input type="text" value="${escapeHtml(m.researcherUniversity)}" oninput="instrument.meta.researcherUniversity = this.value; syncHeaderMeta();"
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-primary-500 outline-none">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Jabatan / Afiliasi (Opsional)</label>
+                <input type="text" value="${escapeHtml(m.researcherRole)}" oninput="instrument.meta.researcherRole = this.value"
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-primary-500 outline-none">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Pesan Penutup (Halaman Terima Kasih)</label>
+              <textarea rows="2" oninput="instrument.meta.closingNote = this.value"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-primary-500 outline-none">${escapeHtml(m.closingNote)}</textarea>
+            </div>
+          </div>
+
+          <!-- Editor Petunjuk Umum -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-slate-900">Petunjuk Umum Pengisian</h3>
+              <button onclick="addInstructionItem()" class="px-3.5 py-2 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-semibold">
+                + Tambah Poin Petunjuk
+              </button>
+            </div>
+            <div class="space-y-3">
+              ${instrument.instructions.map((ins, i) => `
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-primary-700">Poin #${i + 1}</span>
+                    <button onclick="deleteInstructionItem(${i})" class="text-xs font-medium text-rose-600 hover:underline">Hapus</button>
+                  </div>
+                  <input type="text" value="${escapeHtml(ins.title)}" oninput="instrument.instructions[${i}].title = this.value"
+                    placeholder="Judul petunjuk..."
+                    class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-semibold">
+                  <textarea rows="2" oninput="instrument.instructions[${i}].text = this.value"
+                    placeholder="Isi petunjuk..."
+                    class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm">${escapeHtml(ins.text)}</textarea>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Keamanan PIN Admin -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Pengaturan PIN Panel Admin</h3>
+              <p class="text-xs text-slate-500">Ubah PIN akses agar responden tidak mudah membuka mode editor.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <input type="text" id="new-pin-input" value="${escapeHtml(instrument.adminPin)}" maxlength="12"
+                class="w-36 px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold tracking-wider text-center">
+              <button onclick="updateAdminPin()" class="px-4 py-2 rounded-xl bg-primary-800 hover:bg-primary-900 text-white text-xs font-semibold">
+                Simpan PIN
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function addInstructionItem() {
+      instrument.instructions.push({ title: 'Petunjuk Baru', text: 'Tuliskan detail petunjuk di sini.' });
+      renderAdminView();
+      showToast('Poin petunjuk ditambahkan.', 'success');
+    }
+
+    function deleteInstructionItem(idx) {
+      instrument.instructions.splice(idx, 1);
+      renderAdminView();
+      showToast('Poin petunjuk dihapus.', 'info');
+    }
+
+    function updateAdminPin() {
+      const pin = document.getElementById('new-pin-input').value.trim();
+      if (pin.length < 4) {
+        showToast('PIN minimal 4 karakter.', 'warning');
+        return;
+      }
+      instrument.adminPin = pin;
+      showToast('PIN Panel Admin berhasil diperbarui.', 'success');
+    }
+
+    function confirmResetInstrument() {
+      openConfirmModal(
+        'Reset Instrumen ke Template Awal?',
+        'Seluruh perubahan teks, indikator, dan struktur akan dikembalikan ke isi asli file instrumen awal.',
+        () => {
+          instrument = JSON.parse(JSON.stringify(INITIAL_INSTRUMENT));
+          adminActiveVarIndex = 0;
+          activePart3VarIndex = 0;
+          renderAdminView();
+          showToast('Instrumen dikembalikan ke template awal.', 'info');
+        },
+        'Ya, Reset Instrumen',
+        true
+      );
+    }
+
+    /** ADMIN TAB 2: EDITOR BAGIAN 1 & BAGIAN 2 */
+    function renderAdminProfileTab() {
+      return `
+        <div class="space-y-8">
+          ${renderAdminProfileSection('part1', 'Bagian 1: Identitas Responden')}
+          ${renderAdminProfileSection('part2', 'Bagian 2: Deskripsi Sekolah')}
+        </div>
+      `;
+    }
+
+    function renderAdminProfileSection(partKey, title) {
+      const list = instrument[partKey];
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">${escapeHtml(title)}</h3>
+              <p class="text-xs text-slate-500">Total ${list.length} pertanyaan. Untuk pilihan jawaban, pisahkan tiap opsi dengan baris baru.</p>
+            </div>
+            <button onclick="addProfileField('${partKey}')" class="px-3.5 py-2 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-semibold">
+              + Tambah Pertanyaan
+            </button>
+          </div>
+
+          <div class="space-y-4">
+            ${list.map((q, idx) => `
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-md bg-primary-100 text-primary-800 text-xs font-bold">No. ${idx + 1}</span>
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="moveArrayItem(instrument['${partKey}'], ${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="px-2 py-1 rounded-lg border border-slate-300 bg-white text-xs disabled:opacity-40">&uarr;</button>
+                    <button onclick="moveArrayItem(instrument['${partKey}'], ${idx}, 1)" ${idx === list.length - 1 ? 'disabled' : ''} class="px-2 py-1 rounded-lg border border-slate-300 bg-white text-xs disabled:opacity-40">&darr;</button>
+                    <button onclick="deleteProfileField('${partKey}', ${idx})" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-semibold">Hapus</button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                  <div class="md:col-span-7">
+                    <label class="block text-[11px] font-semibold text-slate-500 mb-1">Teks Pertanyaan</label>
+                    <input type="text" value="${escapeHtml(q.label)}" oninput="instrument['${partKey}'][${idx}].label = this.value"
+                      class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm">
+                  </div>
+                  <div class="md:col-span-3">
+                    <label class="block text-[11px] font-semibold text-slate-500 mb-1">Tipe Isian</label>
+                    <select onchange="instrument['${partKey}'][${idx}].type = this.value; renderAdminView();"
+                      class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm">
+                      <option value="text" ${q.type === 'text' ? 'selected' : ''}>Teks Singkat</option>
+                      <option value="radio" ${q.type === 'radio' ? 'selected' : ''}>Pilihan Tunggal</option>
+                      <option value="radio_other" ${q.type === 'radio_other' ? 'selected' : ''}>Pilihan + Lainnya</option>
+                    </select>
+                  </div>
+                  <div class="md:col-span-2 flex items-end">
+                    <label class="flex items-center gap-2 text-xs font-medium text-slate-700 py-2 cursor-pointer">
+                      <input type="checkbox" ${q.required ? 'checked' : ''} onchange="instrument['${partKey}'][${idx}].required = this.checked"
+                        class="w-4 h-4 rounded text-primary-600">
+                      <span>Wajib isi</span>
+                    </label>
+                  </div>
+                </div>
+
+                ${q.type !== 'text' ? `
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-500 mb-1">Daftar Pilihan (1 baris = 1 pilihan)</label>
+                    <textarea rows="3" oninput="instrument['${partKey}'][${idx}].options = this.value.split('\\n').map(s => s.trim()).filter(Boolean)"
+                      class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-mono">${escapeHtml(q.options.join('\n'))}</textarea>
+                  </div>
+                ` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function addProfileField(partKey) {
+      instrument[partKey].push({
+        id: generateId(partKey),
+        label: 'Pertanyaan Baru',
+        type: 'radio',
+        required: false,
+        options: ['Pilihan 1', 'Pilihan 2']
+      });
+      renderAdminView();
+      showToast('Pertanyaan baru ditambahkan.', 'success');
+    }
+
+    function deleteProfileField(partKey, idx) {
+      instrument[partKey].splice(idx, 1);
+      renderAdminView();
+      showToast('Pertanyaan dihapus.', 'info');
+    }
+
+    function moveArrayItem(arr, index, delta) {
+      const target = index + delta;
+      if (target < 0 || target >= arr.length) return;
+      const tmp = arr[index];
+      arr[index] = arr[target];
+      arr[target] = tmp;
+      renderAdminView();
+    }
+
+    /** ADMIN TAB 3: EDITOR BAGIAN 3 (VARIABEL, DIMENSI, DAN INDIKATOR SKALA 1-7) */
+    function renderAdminCoreTab() {
+      if (adminActiveVarIndex >= instrument.part3.length) adminActiveVarIndex = Math.max(0, instrument.part3.length - 1);
+      const activeVar = instrument.part3[adminActiveVarIndex];
+
+      // Hitung penomoran global indikator
+      const allItems = getAllPart3Items();
+      const numMap = {};
+      allItems.forEach(it => { numMap[it.id] = it.number; });
+
+      return `
+        <div class="space-y-6">
+          <!-- Selector Kelompok Variabel A-E + Tombol Tambah Kelompok -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Pilih Kelompok Variabel yang Ingin Diedit</p>
+              <button onclick="addVariableGroup()" class="px-3.5 py-1.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-semibold">
+                + Tambah Kelompok Variabel
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${instrument.part3.map((v, idx) => {
+                const count = v.dimensions.reduce((acc, d) => acc + d.items.length, 0);
+                return `
+                  <button onclick="adminActiveVarIndex = ${idx}; renderAdminView();"
+                    class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all ${idx === adminActiveVarIndex
+                      ? 'bg-primary-600 border-primary-600 text-white shadow-sm'
+                      : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'}">
+                    Kelompok ${escapeHtml(v.code)} <span class="opacity-75 font-normal">(${count} butir)</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          ${activeVar ? `
+            <!-- Editor Detail Variabel Aktif -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                <h3 class="text-lg font-bold text-slate-900">Pengaturan Variabel Kelompok ${escapeHtml(activeVar.code)}</h3>
+                <button onclick="confirmDeleteVariable(${adminActiveVarIndex})" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-semibold">
+                  Hapus Kelompok ${escapeHtml(activeVar.code)}
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                <div class="md:col-span-2">
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Kode Kelompok</label>
+                  <input type="text" value="${escapeHtml(activeVar.code)}" oninput="instrument.part3[${adminActiveVarIndex}].code = this.value"
+                    class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold">
+                </div>
+                <div class="md:col-span-10">
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Variabel</label>
+                  <input type="text" value="${escapeHtml(activeVar.title)}" oninput="instrument.part3[${adminActiveVarIndex}].title = this.value"
+                    class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold">
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Definisi Operasional Variabel</label>
+                <textarea rows="2" oninput="instrument.part3[${adminActiveVarIndex}].definition = this.value"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">${escapeHtml(activeVar.definition)}</textarea>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Petunjuk Pengisian Khusus Variabel Ini</label>
+                <textarea rows="2" oninput="instrument.part3[${adminActiveVarIndex}].instruction = this.value"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">${escapeHtml(activeVar.instruction)}</textarea>
+              </div>
+            </div>
+
+            <!-- Daftar Dimensi & Butir Indikator -->
+            <div class="space-y-5">
+              <div class="flex items-center justify-between">
+                <h4 class="text-base font-bold text-slate-800">Daftar Dimensi & Butir Indikator (Kelompok ${escapeHtml(activeVar.code)})</h4>
+                <button onclick="addDimension(${adminActiveVarIndex})" class="px-4 py-2 rounded-xl bg-primary-800 hover:bg-primary-900 text-white text-xs font-semibold">
+                  + Tambah Dimensi
+                </button>
+              </div>
+
+              ${activeVar.dimensions.map((dim, dIdx) => `
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                  <!-- Header Editor Dimensi -->
+                  <div class="bg-slate-50 border-b border-slate-200 p-4 sm:p-5 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="text-xs font-bold uppercase tracking-wider text-primary-700">Dimensi ${escapeHtml(dim.code)}</span>
+                      <div class="flex items-center gap-2">
+                        <button onclick="addIndicator(${adminActiveVarIndex}, ${dIdx})" class="px-3 py-1.5 rounded-lg bg-primary-600 hover:bg-primary-700 text-white text-xs font-semibold">
+                          + Tambah Butir Indikator
+                        </button>
+                        <button onclick="confirmDeleteDimension(${adminActiveVarIndex}, ${dIdx})" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-semibold">
+                          Hapus Dimensi
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                      <div class="md:col-span-2">
+                        <label class="block text-[11px] font-semibold text-slate-500 mb-1">Kode Dimensi</label>
+                        <input type="text" value="${escapeHtml(dim.code)}" oninput="instrument.part3[${adminActiveVarIndex}].dimensions[${dIdx}].code = this.value"
+                          class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-sm font-bold">
+                      </div>
+                      <div class="md:col-span-10">
+                        <label class="block text-[11px] font-semibold text-slate-500 mb-1">Nama Dimensi</label>
+                        <input type="text" value="${escapeHtml(dim.title)}" oninput="instrument.part3[${adminActiveVarIndex}].dimensions[${dIdx}].title = this.value"
+                          class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-sm font-semibold">
+                      </div>
+                    </div>
+
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-500 mb-1">Deskripsi Dimensi</label>
+                      <input type="text" value="${escapeHtml(dim.description)}" oninput="instrument.part3[${adminActiveVarIndex}].dimensions[${dIdx}].description = this.value"
+                        class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs">
+                    </div>
+                  </div>
+
+                  <!-- Daftar Butir Indikator -->
+                  <div class="p-4 sm:p-5 space-y-3">
+                    ${dim.items.length === 0 ? `<p class="text-xs text-slate-400 italic text-center py-3">Belum ada indikator di dimensi ini.</p>` : ''}
+                    ${dim.items.map((item, iIdx) => `
+                      <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                          <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded-md bg-primary-700 text-white text-xs font-bold">No. ${numMap[item.id] || '-'}</span>
+                            <span class="text-xs font-semibold text-primary-700">${escapeHtml(item.code)}</span>
+                          </div>
+                          <div class="flex items-center gap-1.5">
+                            <button onclick="moveArrayItem(instrument.part3[${adminActiveVarIndex}].dimensions[${dIdx}].items, ${iIdx}, -1)" ${iIdx === 0 ? 'disabled' : ''}
+                              class="px-2 py-1 rounded-lg border border-slate-300 bg-white text-xs disabled:opacity-40">&uarr;</button>
+                            <button onclick="moveArrayItem(instrument.part3[${adminActiveVarIndex}].dimensions[${dIdx}].items, ${iIdx}, 1)" ${iIdx === dim.items.length - 1 ? 'disabled' : ''}
+                              class="px-2 py-1 rounded-lg border border-slate-300 bg-white text-xs disabled:opacity-40">&darr;</button>
+                            <button onclick="deleteIndicator(${adminActiveVarIndex}, ${dIdx}, ${iIdx})"
+                              class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-semibold">Hapus</button>
+                          </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                          <div class="md:col-span-3">
+                            <label class="block text-[11px] font-semibold text-slate-500 mb-1">Kode Indikator</label>
+                            <input type="text" value="${escapeHtml(item.code)}"
+                              oninput="instrument.part3[${adminActiveVarIndex}].dimensions[${dIdx}].items[${iIdx}].code = this.value"
+                              class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-bold uppercase">
+                          </div>
+                          <div class="md:col-span-9">
+                            <label class="block text-[11px] font-semibold text-slate-500 mb-1">Pernyataan Indikator</label>
+                            <input type="text" value="${escapeHtml(item.statement)}"
+                              oninput="instrument.part3[${adminActiveVarIndex}].dimensions[${dIdx}].items[${iIdx}].statement = this.value"
+                              class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm">
+                          </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                          <div>
+                            <label class="block text-[11px] font-semibold text-rose-700 mb-1">Label Sisi Kiri (Skor 1)</label>
+                            <input type="text" value="${escapeHtml(item.leftLabel)}"
+                              oninput="instrument.part3[${adminActiveVarIndex}].dimensions[${dIdx}].items[${iIdx}].leftLabel = this.value"
+                              class="w-full px-3 py-1.5 rounded-lg border border-rose-200 bg-rose-50/40 text-sm">
+                          </div>
+                          <div>
+                            <label class="block text-[11px] font-semibold text-emerald-700 mb-1">Label Sisi Kanan (Skor 7)</label>
+                            <input type="text" value="${escapeHtml(item.rightLabel)}"
+                              oninput="instrument.part3[${adminActiveVarIndex}].dimensions[${dIdx}].items[${iIdx}].rightLabel = this.value"
+                              class="w-full px-3 py-1.5 rounded-lg border border-emerald-200 bg-emerald-50/40 text-sm">
+                          </div>
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function addVariableGroup() {
+      const nextCode = String.fromCharCode(65 + instrument.part3.length);
+      instrument.part3.push({
+        id: generateId('var'),
+        code: nextCode,
+        title: `Variabel Baru (${nextCode})`,
+        definition: 'Tuliskan definisi variabel di sini.',
+        instruction: 'Pilih salah satu angka dari skala 1 sampai 7 sesuai kondisi di sekolah.',
+        dimensions: [
+          {
+            id: generateId('dim'),
+            code: `${nextCode}.1`,
+            title: 'Dimensi Baru',
+            description: 'Deskripsi dimensi.',
+            items: [
+              { id: generateId('item'), code: `${nextCode}1`, statement: 'Tuliskan pernyataan indikator di sini.', leftLabel: 'Sangat rendah', rightLabel: 'Sangat tinggi' }
+            ]
+          }
+        ]
+      });
+      adminActiveVarIndex = instrument.part3.length - 1;
+      renderAdminView();
+      showToast(`Kelompok variabel ${nextCode} ditambahkan.`, 'success');
+    }
+
+    function confirmDeleteVariable(vIdx) {
+      const v = instrument.part3[vIdx];
+      openConfirmModal(
+        `Hapus Kelompok ${v.code}?`,
+        `Seluruh dimensi dan indikator di dalam Kelompok ${v.code} (${v.title}) akan dihapus.`,
+        () => {
+          instrument.part3.splice(vIdx, 1);
+          adminActiveVarIndex = Math.max(0, vIdx - 1);
+          renderAdminView();
+          showToast(`Kelompok ${v.code} dihapus.`, 'info');
+        },
+        'Ya, Hapus Kelompok',
+        true
+      );
+    }
+
+    function addDimension(vIdx) {
+      const v = instrument.part3[vIdx];
+      const nextNum = v.dimensions.length + 1;
+      v.dimensions.push({
+        id: generateId('dim'),
+        code: `${v.code}.${nextNum}`,
+        title: `Dimensi Baru ${nextNum}`,
+        description: 'Tuliskan deskripsi dimensi di sini.',
+        items: []
+      });
+      renderAdminView();
+      showToast('Dimensi baru ditambahkan.', 'success');
+    }
+
+    function confirmDeleteDimension(vIdx, dIdx) {
+      const d = instrument.part3[vIdx].dimensions[dIdx];
+      openConfirmModal(
+        `Hapus Dimensi ${d.code}?`,
+        `Seluruh indikator di dalam ${d.title} akan ikut terhapus.`,
+        () => {
+          instrument.part3[vIdx].dimensions.splice(dIdx, 1);
+          renderAdminView();
+          showToast(`Dimensi ${d.code} dihapus.`, 'info');
+        },
+        'Ya, Hapus Dimensi',
+        true
+      );
+    }
+
+    function addIndicator(vIdx, dIdx) {
+      const dim = instrument.part3[vIdx].dimensions[dIdx];
+      const lastItem = dim.items[dim.items.length - 1];
+      dim.items.push({
+        id: generateId('item'),
+        code: `IND${dim.items.length + 1}`,
+        statement: 'Tuliskan pernyataan indikator baru di sini.',
+        leftLabel: lastItem ? lastItem.leftLabel : 'Sangat rendah',
+        rightLabel: lastItem ? lastItem.rightLabel : 'Sangat tinggi'
+      });
+      renderAdminView();
+      showToast('Butir indikator baru ditambahkan.', 'success');
+    }
+
+    function deleteIndicator(vIdx, dIdx, iIdx) {
+      instrument.part3[vIdx].dimensions[dIdx].items.splice(iIdx, 1);
+      renderAdminView();
+      showToast('Butir indikator dihapus.', 'info');
+    }
+
+    /** ADMIN TAB 4: EDITOR BAGIAN 4 (DATA DOKUMEN SEKOLAH) */
+    function renderAdminDocsTab() {
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">Bagian 4: Data Dokumen Sekolah (${escapeHtml(instrument.meta.docYearLabel)})</h3>
+              <p class="text-xs text-slate-500">Edit daftar data dokumen resmi sekolah yang diminta dari responden.</p>
+            </div>
+            <button onclick="addDocItem()" class="px-3.5 py-2 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-semibold">
+              + Tambah Data Dokumen
+            </button>
+          </div>
+
+          <div class="space-y-3">
+            ${instrument.part4.map((doc, idx) => `
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+                <div class="md:col-span-5">
+                  <label class="block text-[11px] font-semibold text-slate-500 mb-1">No. ${idx + 1} &bull; Nama Data Dokumen</label>
+                  <input type="text" value="${escapeHtml(doc.label)}" oninput="instrument.part4[${idx}].label = this.value"
+                    class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm">
+                </div>
+                <div class="md:col-span-3">
+                  <label class="block text-[11px] font-semibold text-slate-500 mb-1">Satuan / Keterangan</label>
+                  <input type="text" value="${escapeHtml(doc.unit)}" oninput="instrument.part4[${idx}].unit = this.value"
+                    class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm">
+                </div>
+                <div class="md:col-span-3">
+                  <label class="block text-[11px] font-semibold text-slate-500 mb-1">Contoh Isian (Placeholder)</label>
+                  <input type="text" value="${escapeHtml(doc.placeholder || '')}" oninput="instrument.part4[${idx}].placeholder = this.value"
+                    class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm">
+                </div>
+                <div class="md:col-span-1 flex justify-end">
+                  <button onclick="deleteDocItem(${idx})" class="w-full md:w-auto px-3 py-2 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-semibold">
+                    Hapus
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function addDocItem() {
+      instrument.part4.push({
+        id: generateId('doc'),
+        label: 'Data Dokumen Baru',
+        unit: 'Jumlah',
+        placeholder: 'Contoh: 10'
+      });
+      renderAdminView();
+      showToast('Baris data dokumen ditambahkan.', 'success');
+    }
+
+    function deleteDocItem(idx) {
+      instrument.part4.splice(idx, 1);
+      renderAdminView();
+      showToast('Baris data dokumen dihapus.', 'info');
+    }
+
+    /** ADMIN TAB 5: HASIL RESPONDEN, RINGKASAN SKOR & EKSPOR CSV */
+    function renderAdminResultsTab() {
+      const totalResp = submittedResponses.length;
+      const allCoreItems = getAllPart3Items();
+
+      // Hitung rata-rata per variabel (A - E)
+      const varStats = instrument.part3.map(v => {
+        const codes = v.dimensions.flatMap(d => d.items.map(it => it.code));
+        let sum = 0, count = 0;
+        submittedResponses.forEach(r => {
+          codes.forEach(c => {
+            if (typeof r.part3[c] === 'number') {
+              sum += r.part3[c];
+              count++;
+            }
+          });
+        });
+        const avg = count ? (sum / count) : 0;
+        return { code: v.code, title: v.title, avg: avg.toFixed(2), pct: Math.round((avg / 7) * 100) };
+      });
+
+      const overallAvg = varStats.length
+        ? (varStats.reduce((a, b) => a + parseFloat(b.avg), 0) / varStats.length).toFixed(2)
+        : '0.00';
+
+      return `
+        <div class="space-y-6">
+          <!-- KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <p class="text-xs font-semibold text-slate-500 uppercase">Total Responden Masuk</p>
+              <p class="text-3xl font-extrabold text-slate-900 mt-1">${totalResp}</p>
+              <p class="text-xs text-slate-400 mt-1">Tersimpan dalam sesi aktif</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <p class="text-xs font-semibold text-slate-500 uppercase">Jumlah Butir Inti</p>
+              <p class="text-3xl font-extrabold text-primary-600 mt-1">${allCoreItems.length}</p>
+              <p class="text-xs text-slate-400 mt-1">Tersebar di ${instrument.part3.length} kelompok variabel</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <p class="text-xs font-semibold text-slate-500 uppercase">Rata-rata Skor Keseluruhan</p>
+              <p class="text-3xl font-extrabold text-emerald-600 mt-1">${overallAvg} <span class="text-base font-normal text-slate-400">/ 7.00</span></p>
+              <p class="text-xs text-slate-400 mt-1">Skala semantik diferensial 1–7</p>
+            </div>
+          </div>
+
+          <!-- Grafik Batang Rata-rata Per Variabel -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+            <h3 class="text-base font-bold text-slate-900 mb-4">Rata-rata Skor Per Variabel (Skala 1–7)</h3>
+            <div class="space-y-4">
+              ${varStats.map(s => `
+                <div>
+                  <div class="flex items-center justify-between text-xs sm:text-sm mb-1 gap-2">
+                    <span class="font-semibold text-slate-800 truncate"><strong>${escapeHtml(s.code)}.</strong> ${escapeHtml(s.title)}</span>
+                    <span class="font-bold text-primary-700 shrink-0">${s.avg} / 7</span>
+                  </div>
+                  <div class="h-3 bg-slate-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-primary-500 to-primary-600 rounded-full transition-all" style="width: ${s.pct}%"></div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Tabel Daftar Responden & Ekspor CSV -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Data Jawaban Responden</h3>
+                <p class="text-xs text-slate-500">Ekspor ke CSV siap olah untuk SPSS, SmartPLS, AMOS, atau Excel.</p>
+              </div>
+              <button onclick="exportResponsesCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                <span>Unduh Data CSV (Excel / SPSS)</span>
+              </button>
+            </div>
+
+            ${totalResp === 0 ? `
+              <div class="p-8 text-center text-sm text-slate-400">Belum ada jawaban responden yang masuk.</div>
+            ` : `
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                  <thead class="bg-slate-50 text-xs uppercase text-slate-500 border-b border-slate-200">
+                    <tr>
+                      <th class="px-5 py-3">Waktu</th>
+                      <th class="px-5 py-3">Responden & Sekolah</th>
+                      <th class="px-5 py-3">Kab/Kota</th>
+                      <th class="px-5 py-3 text-center">Butir Terjawab</th>
+                      <th class="px-5 py-3 text-right">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    ${submittedResponses.map((r, idx) => {
+                      const answered = Object.keys(r.part3).length;
+                      return `
+                        <tr class="hover:bg-slate-50">
+                          <td class="px-5 py-3.5 text-xs text-slate-500 whitespace-nowrap">${escapeHtml(r.submittedAt)}</td>
+                          <td class="px-5 py-3.5">
+                            <p class="font-semibold text-slate-900">${escapeHtml(r.part1.r1 || 'Anonim')} ${r.isDemo ? '<span class="ml-1 px-1.5 py-0.5 text-[10px] rounded bg-amber-100 text-amber-800">Contoh</span>' : ''}</p>
+                            <p class="text-xs text-slate-500">${escapeHtml(r.part2.s1 || 'Sekolah tidak disebutkan')}</p>
+                          </td>
+                          <td class="px-5 py-3.5 text-xs text-slate-600">${escapeHtml(r.part2.s2 || '-')}</td>
+                          <td class="px-5 py-3.5 text-center">
+                            <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-primary-50 text-primary-700">${answered}/${allCoreItems.length}</span>
+                          </td>
+                          <td class="px-5 py-3.5 text-right whitespace-nowrap space-x-1.5">
+                            <button onclick="viewResponseDetail(${idx})" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Detail</button>
+                            <button onclick="deleteResponse(${idx})" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold">Hapus</button>
+                          </td>
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function viewResponseDetail(idx) {
+      const r = submittedResponses[idx];
+      if (!r) return;
+      const bodyHtml = `
+        <div class="space-y-5">
+          <div>
+            <h4 class="font-bold text-slate-900 mb-2">Identitas & Profil Sekolah</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs bg-slate-50 p-3 rounded-xl border border-slate-200">
+              ${instrument.part1.map(q => `<div><span class="text-slate-500">${escapeHtml(q.label)}:</span> <strong>${escapeHtml(r.part1[q.id] || '-')}</strong></div>`).join('')}
+              ${instrument.part2.map(q => `<div><span class="text-slate-500">${escapeHtml(q.label)}:</span> <strong>${escapeHtml(r.part2[q.id] || '-')}</strong></div>`).join('')}
+            </div>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-slate-900 mb-2">Skor Kuesioner Inti (Bagian 3)</h4>
+            <div class="flex flex-wrap gap-1.5">
+              ${getAllPart3Items().map(it => `
+                <span class="px-2.5 py-1 rounded-lg text-xs border ${r.part3[it.code] ? 'bg-primary-50 border-primary-200 text-primary-900' : 'bg-slate-100 border-slate-200 text-slate-400'}">
+                  <strong>${escapeHtml(it.code)}</strong>: ${r.part3[it.code] ?? '-'}
+                </span>
+              `).join('')}
+            </div>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-slate-900 mb-2">Data Dokumen Sekolah (Bagian 4)</h4>
+            <div class="space-y-1 text-xs bg-slate-50 p-3 rounded-xl border border-slate-200">
+              ${instrument.part4.map(d => `<div class="flex justify-between gap-2 border-b border-slate-200/60 pb-1 last:border-0"><span>${escapeHtml(d.label)}</span><strong>${escapeHtml(r.part4[d.id] || '-')} ${escapeHtml(d.unit)}</strong></div>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+      openGenericModal({
+        title: `Detail Responden — ${r.part1.r1 || 'Anonim'}`,
+        bodyHtml,
+        footerHtml: `<button onclick="closeGenericModal()" class="px-4 py-2 rounded-xl bg-primary-700 text-white text-xs font-semibold">Tutup</button>`
+      });
+    }
+
+    function deleteResponse(idx) {
+      openConfirmModal(
+        'Hapus Data Responden?',
+        'Data jawaban responden ini akan dihapus dari daftar sesi saat ini.',
+        () => {
+          submittedResponses.splice(idx, 1);
+          renderAdminView();
+          showToast('Data responden dihapus.', 'info');
+        },
+        'Ya, Hapus',
+        true
+      );
+    }
+
+    /**
+     * ============================================================================
+     * EKSPOR / IMPOR (CSV RESPONDEN, JSON KONFIGURASI, CETAK PDF)
+     * ============================================================================
+     */
+    function csvCell(val) {
+      const s = (val === null || val === undefined) ? '' : String(val);
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+
+    function exportResponsesCSV() {
+      if (!submittedResponses.length) {
+        showToast('Belum ada data responden untuk diekspor.', 'warning');
+        return;
+      }
+      try {
+        const allItems = getAllPart3Items();
+        const headers = [
+          'Waktu_Isi',
+          ...instrument.part1.map((q, i) => `P1_${i + 1}_${q.label}`),
+          ...instrument.part2.map((q, i) => `P2_${i + 1}_${q.label}`),
+          ...allItems.map(it => it.code),
+          ...instrument.part4.map((d, i) => `DOC_${i + 1}_${d.label}`)
+        ];
+
+        const rows = submittedResponses.map(r => [
+          r.submittedAt,
+          ...instrument.part1.map(q => r.part1[q.id] || ''),
+          ...instrument.part2.map(q => r.part2[q.id] || ''),
+          ...allItems.map(it => r.part3[it.code] ?? ''),
+          ...instrument.part4.map(d => r.part4[d.id] || '')
+        ]);
+
+        const csvContent = '\uFEFF' + [headers, ...rows].map(row => row.map(csvCell).join(',')).join('\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'hasil_kuesioner_penelitian.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('File CSV hasil responden berhasil diunduh.', 'success');
+      } catch (err) {
+        showToast('Gagal mengekspor CSV: ' + err.message, 'error');
+      }
+    }
+
+    function exportInstrumentJSON() {
+      try {
+        const blob = new Blob([JSON.stringify(instrument, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'konfigurasi_instrumen_penelitian.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Konfigurasi instrumen (JSON) berhasil diunduh.', 'success');
+      } catch (err) {
+        showToast('Gagal menyimpan JSON: ' + err.message, 'error');
+      }
+    }
+
+    function importInstrumentJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed.meta || !Array.isArray(parsed.part3)) {
+            throw new Error('Struktur file JSON tidak valid.');
+          }
+          instrument = parsed;
+          adminActiveVarIndex = 0;
+          activePart3VarIndex = 0;
+          renderAdminView();
+          showToast('Konfigurasi instrumen berhasil dimuat dari file JSON!', 'success');
+        } catch (err) {
+          showToast('Gagal memuat JSON: ' + err.message, 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    /** Membuat tampilan cetak rapi seluruh kuesioner (siap Save as PDF) */
+    function printFullQuestionnaire() {
+      const m = instrument.meta;
+      const printEl = document.getElementById('view-print');
+      let globalNum = 1;
+
+      printEl.innerHTML = `
+        <div class="space-y-6 text-black text-xs leading-relaxed">
+          <div class="text-center border-b-2 border-black pb-3">
+            <p class="font-bold uppercase tracking-wider">${escapeHtml(m.headerLabel)}</p>
+            <h1 class="text-base font-bold mt-1">${escapeHtml(m.title)}</h1>
+          </div>
+
+          <div class="space-y-2">
+            <p class="font-bold">PENGANTAR</p>
+            <p class="whitespace-pre-line">Kepada Yth.\n${escapeHtml(m.recipient)}</p>
+            ${m.introParagraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('')}
+            <p class="pt-2">Hormat saya, <strong>${escapeHtml(m.researcherName)}</strong> (${escapeHtml(m.researcherNim)}, ${escapeHtml(m.researcherProgram)} - ${escapeHtml(m.researcherUniversity)})</p>
+          </div>
+
+          <div class="space-y-1.5">
+            <p class="font-bold uppercase">BAGIAN 1: IDENTITAS RESPONDEN</p>
+            <table class="w-full border-collapse border border-slate-400">
+              ${instrument.part1.map((q, i) => `
+                <tr>
+                  <td class="border border-slate-400 px-2 py-1 w-8 text-center">${i + 1}</td>
+                  <td class="border border-slate-400 px-2 py-1 w-2/5">${escapeHtml(q.label)}</td>
+                  <td class="border border-slate-400 px-2 py-1">${q.type === 'text' ? '______________________' : q.options.map(o => `☐ ${escapeHtml(o)}`).join(' &nbsp; ')}</td>
+                </tr>
+              `).join('')}
+            </table>
+          </div>
+
+          <div class="space-y-1.5">
+            <p class="font-bold uppercase">BAGIAN 2: DESKRIPSI SEKOLAH</p>
+            <table class="w-full border-collapse border border-slate-400">
+              ${instrument.part2.map((q, i) => `
+                <tr>
+                  <td class="border border-slate-400 px-2 py-1 w-8 text-center">${i + 1}</td>
+                  <td class="border border-slate-400 px-2 py-1 w-2/5">${escapeHtml(q.label)}</td>
+                  <td class="border border-slate-400 px-2 py-1">${q.type === 'text' ? '______________________' : q.options.map(o => `☐ ${escapeHtml(o)}`).join(' &nbsp; ') + (q.type === 'radio_other' ? ' &nbsp; ☐ Lainnya: _______' : '')}</td>
+                </tr>
+              `).join('')}
+            </table>
+          </div>
+
+          <div class="space-y-4">
+            <p class="font-bold uppercase">BAGIAN 3: KUESIONER INTI (SKALA 1–7)</p>
+            ${instrument.part3.map(v => `
+              <div class="space-y-2">
+                <div class="bg-slate-100 p-2 border border-slate-400">
+                  <p class="font-bold">${escapeHtml(v.code)}. ${escapeHtml(v.title)}</p>
+                  <p>${escapeHtml(v.definition)}</p>
+                  <p class="italic mt-1">Petunjuk: ${escapeHtml(v.instruction)}</p>
+                </div>
+                ${v.dimensions.map(d => `
+                  <div class="print-break-inside-avoid">
+                    <p class="font-bold mt-2 mb-1">${escapeHtml(d.code)} ${escapeHtml(d.title)}</p>
+                    <table class="w-full border-collapse border border-slate-400">
+                      ${d.items.map(it => `
+                        <tr>
+                          <td class="border border-slate-400 px-1.5 py-1 text-center w-7">${globalNum++}</td>
+                          <td class="border border-slate-400 px-1.5 py-1 text-center w-14 font-bold">${escapeHtml(it.code)}</td>
+                          <td class="border border-slate-400 px-2 py-1">
+                            <div class="mb-1">${escapeHtml(it.statement)}</div>
+                            <div class="flex items-center justify-between text-[11px]">
+                              <span class="font-semibold">${escapeHtml(it.leftLabel)}</span>
+                              <span class="tracking-widest font-mono">[ 1 ] [ 2 ] [ 3 ] [ 4 ] [ 5 ] [ 6 ] [ 7 ]</span>
+                              <span class="font-semibold">${escapeHtml(it.rightLabel)}</span>
+                            </div>
+                          </td>
+                        </tr>
+                      `).join('')}
+                    </table>
+                  </div>
+                `).join('')}
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="space-y-1.5 print-break-inside-avoid">
+            <p class="font-bold uppercase">BAGIAN 4: DATA DOKUMEN SEKOLAH (${escapeHtml(m.docYearLabel)})</p>
+            <table class="w-full border-collapse border border-slate-400">
+              ${instrument.part4.map((d, i) => `
+                <tr>
+                  <td class="border border-slate-400 px-2 py-1 w-8 text-center">${i + 1}</td>
+                  <td class="border border-slate-400 px-2 py-1">${escapeHtml(d.label)}</td>
+                  <td class="border border-slate-400 px-2 py-1 w-36">________________</td>
+                  <td class="border border-slate-400 px-2 py-1 w-28">${escapeHtml(d.unit)}</td>
+                </tr>
+              `).join('')}
+            </table>
+          </div>
+        </div>
+      `;
+
+      // Tampilkan hanya area cetak saat print dialog terbuka
+      document.getElementById('view-respondent').classList.add('hidden');
+      document.getElementById('view-admin').classList.add('hidden');
+      printEl.classList.remove('hidden');
+
+      setTimeout(() => {
+        window.print();
+        printEl.classList.add('hidden');
+        if (appMode === 'respondent') {
+          document.getElementById('view-respondent').classList.remove('hidden');
+        } else {
+          document.getElementById('view-admin').classList.remove('hidden');
+        }
+      }, 150);
+    }
+
+    /**
+     * ============================================================================
+     * INISIALISASI APLIKASI
+     * ============================================================================
+     */
+    window.onload = function () {
+      try {
+        renderRespondentView();
+      } catch (err) {
+        console.error('Gagal menginisialisasi aplikasi:', err);
+      }
+    };
+  </script>
+</body>
+</html>
